@@ -50,7 +50,15 @@ def build_model(config: dict) -> nn.Module:
 def load_initial_weights(model: nn.Module, checkpoint_path: str | Path, device: torch.device) -> None:
     # Official E1 keys are explicitly mapped into the E2 backbone namespace.
     state = torch.load(checkpoint_path, map_location=device, weights_only=False)
-    weights = state["model"]
+    # PRNet exports a bare state_dict; the generic trainer wraps it in "model".
+    # Both are weight initializers here, never optimizer/RNG recovery.
+    if not isinstance(state, dict):
+        raise ValueError("initial checkpoint must contain a model state_dict")
+    weights = state.get("model", state)
+    if (not isinstance(weights, dict) or not weights
+            or not all(isinstance(key, str) and isinstance(value, torch.Tensor)
+                       for key, value in weights.items())):
+        raise ValueError("initial checkpoint must contain a nonempty tensor state_dict")
     target_keys = set(model.state_dict())
     if hasattr(model, "backbone") and weights and not any(key.startswith("backbone.") for key in weights):
         if all(f"backbone.{key}" in target_keys for key in weights):
