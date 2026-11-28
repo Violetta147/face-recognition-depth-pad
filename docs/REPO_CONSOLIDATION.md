@@ -66,3 +66,10 @@ Chưa push những thay đổi mới lên remote trong đợt này.
 Việc tinh gọn còn mở. Không tuyên bố đã đọc/kiểm chứng mọi artifact hoặc đã
 hoàn thành refactor toàn repo. Không tạo slide, báo cáo hoặc paper khi
 nghiên cứu chưa sẵn sàng.
+
+
+## Bộ tài liệu Nhóm 01
+
+Đã tạo một bộ hợp nhất từ 45 tệp, giữ 36 nội dung khác nhau, gom 9 bản trùng.
+Nguồn trên C còn giữ vì bước gỡ nguồn bị công cụ chặn; đã có bản sao nguồn
+kiểm hash trên D. Xem [trạng thái và vị trí](DEFENSE_FOLDER_MERGE.md).

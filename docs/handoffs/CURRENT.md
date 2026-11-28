@@ -2,6 +2,14 @@
 
 **Phạm vi cập nhật 26/11/2026.** Dự án nghiên cứu Face PAD. Xác thực sinh trắc học khuôn mặt là bối cảnh ứng dụng. [Quyết định phạm vi](../reviews/defense_readthrough_20261114/QUYET_DINH.md).
 
+## Bộ tài liệu Nhóm 01 đã gom bản sao — 28/11/2026
+
+Bộ hợp nhất ở `outputs/defense_20261115/Nhóm 01 hợp nhất`, có 36 tệp nguồn
+khác nội dung từ 45 tệp ban đầu, thêm README và manifest. Đã kiểm hash và
+sao lưu 45 bản nguồn sang D. Ba thư mục nguồn trên C chưa gỡ do công cụ chặn.
+[Vị trí và giới hạn](../DEFENSE_FOLDER_MERGE.md). Không chạy lại builder cũ
+hoặc coi các tài liệu lịch sử này là hồ sơ cuối kỳ mới đã được duyệt.
+
 ## Cập nhật tinh gọn bằng chứng — 28/11/2026
 
 Đã chuyển 95 bản sao kết quả sang D, giữ nguyên hash và các run chuẩn ở
