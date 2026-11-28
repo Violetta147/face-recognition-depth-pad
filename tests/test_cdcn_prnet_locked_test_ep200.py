@@ -141,9 +141,98 @@ def test_ep200_notebook_bundles_current_code_and_isolates_drive_writes():
         compile("".join(cell["source"]), str(notebook), "exec")
 
     cell1 = "".join(cells[1]["source"])
+    assert "import os" in cell1
+    assert "import shutil" in cell1
     assert "test-cache/0b7b46e9586477eb911e" in cell1
     assert "face-pad-lab/cdcn-prnet-train-pilot-p1" in cell1
     assert "epoch-0200-attempt-1795853596942624587" in cell1
+
+    import ast
+    import builtins
+
+    defined = set(dir(builtins))
+
+    class _ScopeChecker(ast.NodeVisitor):
+        def __init__(self, env):
+            self.scopes = [env]
+            self.undef = []
+
+        def _is_def(self, name):
+            return any(name in s for s in reversed(self.scopes))
+
+        def visit_Import(self, node):
+            for alias in node.names:
+                self.scopes[-1].add(alias.asname or alias.name.split(".")[0])
+
+        def visit_ImportFrom(self, node):
+            for alias in node.names:
+                self.scopes[-1].add(alias.asname or alias.name)
+
+        def visit_FunctionDef(self, node):
+            self.scopes[-1].add(node.name)
+            local = {a.arg for a in node.args.posonlyargs + node.args.args + node.args.kwonlyargs}
+            if node.args.vararg:
+                local.add(node.args.vararg.arg)
+            if node.args.kwarg:
+                local.add(node.args.kwarg.arg)
+            self.scopes.append(local)
+            for stmt in node.body:
+                self.visit(stmt)
+            self.scopes.pop()
+
+        def visit_ClassDef(self, node):
+            self.scopes[-1].add(node.name)
+            for base in node.bases:
+                self.visit(base)
+            self.scopes.append(set())
+            for stmt in node.body:
+                self.visit(stmt)
+            self.scopes.pop()
+
+        def visit_ExceptHandler(self, node):
+            if node.type:
+                self.visit(node.type)
+            if node.name:
+                self.scopes[-1].add(node.name)
+            for stmt in node.body:
+                self.visit(stmt)
+
+        def visit_Name(self, node):
+            if isinstance(node.ctx, ast.Store):
+                self.scopes[-1].add(node.id)
+            elif isinstance(node.ctx, ast.Load) and not self._is_def(node.id):
+                self.undef.append((node.lineno, node.id))
+
+        def visit_comprehension(self, node):
+            self.visit(node.iter)
+            self.visit(node.target)
+            for cond in node.ifs:
+                self.visit(cond)
+
+        def _visit_comp(self, generators, *exprs):
+            self.scopes.append(set())
+            for gen in generators:
+                self.visit_comprehension(gen)
+            for expr in exprs:
+                self.visit(expr)
+            self.scopes.pop()
+
+        def visit_ListComp(self, node):
+            self._visit_comp(node.generators, node.elt)
+
+        def visit_GeneratorExp(self, node):
+            self._visit_comp(node.generators, node.elt)
+
+        def visit_SetComp(self, node):
+            self._visit_comp(node.generators, node.elt)
+
+        def visit_DictComp(self, node):
+            self._visit_comp(node.generators, node.key, node.value)
+
+    checker = _ScopeChecker(defined)
+    for cell in cells[1:]:
+        checker.visit(ast.parse("".join(cell["source"])))
+    assert checker.undef == [], f"Undefined global names in notebook: {checker.undef}"
 
     cell2 = "".join(cells[2]["source"])
     scope = {}

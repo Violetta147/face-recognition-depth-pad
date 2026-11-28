@@ -20,6 +20,8 @@ Chạy một lượt duy nhất trên runtime **GPU** của Google Colab (T4, L4
 Kết quả lưu cả `test` (APCER gộp theo pipeline lịch sử) và `test_oulu_max_audit` (`max(print, replay)` và `AUC`) cùng file `test_scores.csv`."""),
     ("code", f"""#@title 1. Kết nối Drive và định vị checkpoint Epoch 200 (cô lập ghi sang face-pad-lab)
 from pathlib import Path
+import os
+import shutil
 import sys
 import time
 import torch
