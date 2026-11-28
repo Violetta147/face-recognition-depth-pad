@@ -229,8 +229,13 @@ def atomic_csv(path, frame):
     part.replace(path)
 
 
+def write_checkpoint(state, local, destination):
+    with Progress(f"Save PRNet {destination.name}"):
+        publish_recovery(state, local, destination)
+
+
 def save_state(state, local, output):
-    publish_recovery(state, local, output / "recovery.pt")
+    write_checkpoint(state, local, output / "recovery.pt")
     atomic_json(output / "history.json", state["history"])
     print(f"BRANCH_RECOVERY stage={state['stage_index']} epoch={state['epoch']} {output / 'recovery.pt'}", flush=True)
 
@@ -302,7 +307,7 @@ def run(config, output, *, device, execute=False, resume=False):
             if state["epoch"] == stage["epochs"]:
                 best = state["best"]
                 model.load_state_dict(best["model"])
-                publish_recovery({"model": best["model"], "binding": summary["binding"]},
+                write_checkpoint({"model": best["model"], "binding": summary["binding"]},
                                  Path(temp) / "best.pt", output / f"stage-{index + 1:02d}-best.pt")
                 state["selections"].append({k: v for k, v in best.items() if k != "model"})
                 state.update(stage_index=index + 1, epoch=0, best=None)
@@ -343,7 +348,7 @@ def run(config, output, *, device, execute=False, resume=False):
                 atomic_csv(folder / "dev_scores.csv", videos)
                 atomic_json(folder / "metrics.json", result)
                 snapshot = cpu_weights(model)
-                publish_recovery({"model": snapshot, "binding": summary["binding"]},
+                write_checkpoint({"model": snapshot, "binding": summary["binding"]},
                                  Path(temp) / "evaluated.pt", folder / "checkpoint.pt")
                 row.update(criterion=criterion, selection_value=metric)
                 if state["best"] is None or metric < state["best"]["value"]:

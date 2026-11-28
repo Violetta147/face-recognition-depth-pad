@@ -2,7 +2,21 @@
 
 **Phạm vi cập nhật 26/11/2026.** Dự án nghiên cứu Face PAD. Xác thực sinh trắc học khuôn mặt là bối cảnh ứng dụng. [Quyết định phạm vi](../reviews/defense_readthrough_20261114/QUYET_DINH.md).
 
-## Điểm tiếp tục hiện tại
+## Cập nhật triển khai nhánh đối chứng — 28/11/2026
+
+Đã thêm [runner PRNet mới và hướng dẫn](../PRNET_NEW_BRANCH_IMPLEMENTATION.md)
+cho depth/head và ba giai đoạn, evaluator Dev đã thống nhất, checkpoint
+hai định dạng và phục hồi theo stage. Đã kiểm thử CPU bằng fixture tổng hợp;
+chưa chạy OULU mới hoặc GPU. CLI mặc định chỉ preflight; phải khai báo ngân
+sách từng stage rồi dùng cờ execute rõ ràng mới train. Chưa có ngân sách
+nhánh mới được duyệt. Giữ riêng continuation/evaluator lịch sử bên dưới.
+
+Người dùng yêu cầu chưa tạo slide, report hoặc paper cho đến khi mọi thứ
+sẵn sàng. Không mở thêm thực nghiệm hoặc đổi quy tắc của run lịch sử.
+Thông tin tiến độ continuation bên dưới là mốc 26/11; cần đọc Drive hiện tại
+trước khi tư vấn mốc phục hồi, không mặc định vẫn chỉ có epoch 100.
+
+## Bàn giao continuation tại mốc 26/11/2026
 
 OULU-NPU P1, CDCN–PRNet seed 43, batch 56, 100 epoch đã hoàn tất
 Test với ngưỡng Dev khóa. Kiểm lại CSV và JSON trên Drive cho APCER

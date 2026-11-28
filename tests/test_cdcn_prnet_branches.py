@@ -209,6 +209,17 @@ def test_disallows_test_selection_in_plan(case):
         branches.preflight(config)
 
 
+def test_checkpoint_publish_announces_progress(tmp_path, monkeypatch, capsys):
+    def save(state, local, destination):
+        torch.save(state, destination)
+
+    monkeypatch.setattr(branches, "publish_recovery", save)
+    branches.write_checkpoint({"value": torch.tensor(1)}, tmp_path / "local.pt", tmp_path / "recovery.pt")
+    output = capsys.readouterr().out
+    assert "Save PRNet recovery.pt" in output
+    assert "started" in output and "finished" in output and "elapsed" in output
+
+
 def test_cli_help_is_read_only():
     import subprocess
     result = subprocess.run([sys.executable, str(Path(branches.__file__)), "--help"], capture_output=True, text=True)

@@ -85,6 +85,7 @@ runner mới có định dạng recovery riêng.
   StepLR, RNG NumPy/Python/Torch/CUDA. Phục hồi giữa stage không tạo optimizer
   trắng; chuyển stage theo thiết kế mới tạo optimizer trắng.
 - Ghi file tạm rồi thay nguyên tử, kiểm hash khi chép recovery lên output.
+  Bước lưu checkpoint có heartbeat định kỳ và elapsed khi I/O chậm.
   Giữ bản recovery cục bộ nếu chép lên Drive thất bại; đường dẫn nằm trong
   thông báo lỗi. Các bản cục bộ này không phải một bản sao bền vững sau khi
   Colab mất runtime: cần chép thành công lên Drive trước khi ngắt kết nối.
@@ -110,4 +111,6 @@ target, metric, đóng băng, chuyển stage và phục hồi sau ngắt. Không
 Ngày 28/11/2026: 62 kiểm thử đã qua trên CPU (nhánh mới, định dạng trọng số,
 staged trainer, PRNet pilot, continuation và locked-test lịch sử). Sau khi
 cho phép loss độ sâu bằng không ở lịch head-only, chạy lại toàn bộ module
-kiểm thử runner mới. Chưa kiểm chứng trên Colab/GPU hoặc huấn luyện OULU mới.
+kiểm thử runner mới: 18 ca qua. Sau khi thêm heartbeat cho checkpoint, ba ca
+liên quan đến publish và phục hồi đều qua. Chưa kiểm chứng trên Colab/GPU
+hoặc huấn luyện OULU mới.
