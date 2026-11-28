@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "protocol": "CASIA development",
+  "seed": 42,
+  "selection_split": "validation",
+  "selected_by_validation": "E3",
+  "runs": [
+    {
+      "model": "E0",
+      "run_id": "CASIA_E0_BCE_5E_seed42_20260920T082941Z",
+      "paths": {
+        "test_scores": "artifacts/round5-test-audit-20261016/CASIA_E0_BCE_5E_seed42_20260920T082941Z/test_scores.csv",
+        "test_metrics": "artifacts/round5-test-audit-20261016/CASIA_E0_BCE_5E_seed42_20260920T082941Z/test_metrics.json",
+        "threshold": "artifacts/round5-test-audit-20261016/CASIA_E0_BCE_5E_seed42_20260920T082941Z/threshold.json",
+        "validation_scores": "evidence/face-pad/runs/CASIA_E0_BCE_5E_seed42_20260920T082941Z/val_scores.csv"
+      },
+      "sha256": {
+        "test_scores": "41612ea1f8996d7d0182321aec3a4ab937f6a350d028bddfe8b922278bfd734e",
+        "test_metrics": "f25089b2b201992ab594d92eed450685bba3aa9ba1b78e38ccd3bd866fd7b5ca",
+        "threshold": "446012e4662dcfb1272a81f42de2d7feda582ccae92123d80f5f872707b2f7cf",
+        "validation_scores": "cbec50adb6b73a31a22d89860e71b5249ff3c5e1c3c81386ff660086a7901114"
+      },
+      "summary_json": "reports/ROUND_5_TEST_RESULTS_2026-10-16.json",
+      "summary_key": "runs.E0",
+      "test_videos": 360
+    },
+    {
+      "model": "E1",
+      "run_id": "CASIA_E1_CDCN_OFFICIAL_seed42_20260921T114029Z",
+      "paths": {
+        "test_scores": "artifacts/round5-test-audit-20261016/CASIA_E1_CDCN_OFFICIAL_seed42_20260921T114029Z/test_scores.csv",
+        "test_metrics": "artifacts/round5-test-audit-20261016/CASIA_E1_CDCN_OFFICIAL_seed42_20260921T114029Z/test_metrics.json",
+        "threshold": "artifacts/round5-test-audit-20261016/CASIA_E1_CDCN_OFFICIAL_seed42_20260921T114029Z/threshold.json",
+        "validation_scores": "evidence/face-pad/runs/CASIA_E1_CDCN_OFFICIAL_seed42_20260921T114029Z/val_scores.csv"
+      },
+      "sha256": {
+        "test_scores": "48df61d9a1d1249c7ef8b25e0853f75c56f8d0d99af5f8da92ac77abe5198368",
+        "test_metrics": "3e8f84d1f1f85ec62c567a54b8178ec3e16270c95c69a26598727ec077ec3c63",
+        "threshold": "3b7d640081f53f5f6ae5ff38dfbabb3bca0f1bbb98891a41f353a9122de2e34b",
+        "validation_scores": "36193c3fe41fd336e6fb018620addbd34a161cbdbf10fb0f1fbb9d750f7215cc"
+      },
+      "summary_json": "reports/ROUND_5_TEST_RESULTS_2026-10-16.json",
+      "summary_key": "runs.E1",
+      "test_videos": 360
+    },
+    {
+      "model": "E2",
+      "run_id": "CASIA_E2_CDCN_OFFICIAL_HEAD_FROZEN_seed42_20261001T155213Z",
+      "paths": {
+        "test_scores": "artifacts/round5-test-audit-20261016/CASIA_E2_CDCN_OFFICIAL_HEAD_FROZEN_seed42_20261001T155213Z/test_scores.csv",
+        "test_metrics": "artifacts/round5-test-audit-20261016/CASIA_E2_CDCN_OFFICIAL_HEAD_FROZEN_seed42_20261001T155213Z/test_metrics.json",
+        "threshold": "artifacts/round5-test-audit-20261016/CASIA_E2_CDCN_OFFICIAL_HEAD_FROZEN_seed42_20261001T155213Z/threshold.json",
+        "validation_scores": "evidence/face-pad/runs/CASIA_E2_CDCN_OFFICIAL_HEAD_FROZEN_seed42_20261001T155213Z/val_scores.csv"
+      },
+      "sha256": {
+        "test_scores": "cc04c03dcc6b577bce548a98b6d93730ab5af63b30b4c6f9c6380adca761c0ba",
+        "test_metrics": "74ae4baa2f159d6b46e3ae5fa2a35e535c0a96d881f8c3dd404516e332b6ee7f",
+        "threshold": "5cf33d07f116e6bf1a907112e2d844d5d669a7299b71cb9f21bce862e60c19dd",
+        "validation_scores": "3d6d01b9cff269e9d3badb0db1881120e539645c7a3714c6adde11c0a2cdcd21"
+      },
+      "summary_json": "reports/ROUND_5_TEST_RESULTS_2026-10-16.json",
+      "summary_key": "runs.E2",
+      "test_videos": 360
+    },
+    {
+      "model": "E3",
+      "run_id": "CASIA_E3_CDCN_OFFICIAL_JOINT_BCE_seed42_20261015T203645Z",
+      "paths": {
+        "test_scores": "artifacts/round5-test-audit-20261016/CASIA_E3_CDCN_OFFICIAL_JOINT_BCE_seed42_20261015T203645Z/test_scores.csv",
+        "test_metrics": "artifacts/round5-test-audit-20261016/CASIA_E3_CDCN_OFFICIAL_JOINT_BCE_seed42_20261015T203645Z/test_metrics.json",
+        "threshold": "artifacts/round5-test-audit-20261016/CASIA_E3_CDCN_OFFICIAL_JOINT_BCE_seed42_20261015T203645Z/threshold.json",
+        "validation_scores": "evidence/face-pad/runs/CASIA_E3_CDCN_OFFICIAL_JOINT_BCE_seed42_20261015T203645Z/val_scores.csv"
+      },
+      "sha256": {
+        "test_scores": "d831b363125a22fe9641f0b5b4dd3e45b751eaa574b2b791c7c329b79c8eedfa",
+        "test_metrics": "08cd382d26ce5da21c026c9465a3eaa5e6a3d6693803e03519f36e0e6a4dca14",
+        "threshold": "91e43ecd2b764f3223f76ae6f780eadd477bca814a3db1fea0698123eb5c6277",
+        "validation_scores": "9babb9c118607a9a720f83e26f6ab6f796520b21714ed6ee43bc7af0fcd848c5"
+      },
+      "summary_json": "reports/ROUND_5_TEST_RESULTS_2026-10-16.json",
+      "summary_key": "runs.E3",
+      "test_videos": 360
+    },
+    {
+      "model": "E3b",
+      "run_id": "CASIA_E3B_CDCN_OFFICIAL_STAGED_BCE_seed42_20261015T204943Z",
+      "paths": {
+        "test_scores": "artifacts/round5-test-audit-20261016/CASIA_E3B_CDCN_OFFICIAL_STAGED_BCE_seed42_20261015T204943Z/test_scores.csv",
+        "test_metrics": "artifacts/round5-test-audit-20261016/CASIA_E3B_CDCN_OFFICIAL_STAGED_BCE_seed42_20261015T204943Z/test_metrics.json",
+        "threshold": "artifacts/round5-test-audit-20261016/CASIA_E3B_CDCN_OFFICIAL_STAGED_BCE_seed42_20261015T204943Z/threshold.json",
+        "validation_scores": "evidence/face-pad/runs/CASIA_E3B_CDCN_OFFICIAL_STAGED_BCE_seed42_20261015T204943Z/val_scores.csv"
+      },
+      "sha256": {
+        "test_scores": "f9816a029fe3cbdeeef1beb34e9dcf911b34b50f0d15648fd8d3939fc07301d2",
+        "test_metrics": "a409f5fa25c4b394a5d763166ed811df302782937b01962bdb3ea950c140572d",
+        "threshold": "a1f455e4370e30315276d88d582783b494e9955e0545ed35b523b5337d217dcc",
+        "validation_scores": "2c7fd73d87311cb045856196bc84ac6ab0510e6e7aed8a9c09f956df255ac559"
+      },
+      "summary_json": "reports/ROUND_5_TEST_RESULTS_2026-10-16.json",
+      "summary_key": "runs.E3b",
+      "test_videos": 360
+    },
+    {
+      "model": "E4",
+      "run_id": "CASIA_E4_CDCN_OFFICIAL_STAGED_FOCAL_seed42_20261015T210039Z",
+      "paths": {
+        "test_scores": "artifacts/round5-test-audit-20261016/CASIA_E4_CDCN_OFFICIAL_STAGED_FOCAL_seed42_20261015T210039Z/test_scores.csv",
+        "test_metrics": "artifacts/round5-test-audit-20261016/CASIA_E4_CDCN_OFFICIAL_STAGED_FOCAL_seed42_20261015T210039Z/test_metrics.json",
+        "threshold": "artifacts/round5-test-audit-20261016/CASIA_E4_CDCN_OFFICIAL_STAGED_FOCAL_seed42_20261015T210039Z/threshold.json",
+        "validation_scores": "evidence/face-pad/runs/CASIA_E4_CDCN_OFFICIAL_STAGED_FOCAL_seed42_20261015T210039Z/val_scores.csv"
+      },
+      "sha256": {
+        "test_scores": "bb16ff2f745ef1bfcd3b7e503e496c50f7fc7355c1c62fd05e7df0894fd3b6f8",
+        "test_metrics": "db5ce66db9ba1dc8be00b7bb858bb8de5a6a361409bd64fa73ec37d34b9ab475",
+        "threshold": "612a88ec9d8d076a1cdfadca434d1dd78dcec373624903769ce239ef0f2f4f8e",
+        "validation_scores": "669be4e88b563640fcf37f964d03cebb88c3fc264ccf6030b3d24ba3f79d868a"
+      },
+      "summary_json": "reports/ROUND_5_TEST_RESULTS_2026-10-16.json",
+      "summary_key": "runs.E4",
+      "test_videos": 360
+    }
+  ]
+}

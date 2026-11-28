@@ -219,3 +219,9 @@ Bộ test toàn repository sau các thay đổi: **71 passed, 26 subtests passed
 báo cáo cần thư viện này khi chạy toàn bộ tests ở môi trường Colab mới. Bản
 Word/bản thảo không được điền thêm. Kiểm thử môi trường cục bộ không thay thế
 preflight, GPU smoke hoặc train trên CASIA.
+
+
+Ghi chú vị trí tệp ngày 28/11/2026: các bản sao run đã đối chiếu SHA-256
+được hợp nhất về `evidence/face-pad/runs/`. Đường dẫn snapshot trong phần
+lịch sử ghi nơi kiểm toán ban đầu. Tra ánh xạ từng tệp tại
+`docs/EVIDENCE_LOCATIONS.json`; không thay đổi số liệu, hash hoặc quy tắc chọn.

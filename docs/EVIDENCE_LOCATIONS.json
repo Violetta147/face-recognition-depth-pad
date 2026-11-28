@@ -1,0 +1,576 @@
+{
+  "schema_version": 1,
+  "purpose": "Exact duplicate relocation only; no metric, checkpoint contents or selection rules changed.",
+  "entries": [
+    {
+      "previous_path": "artifacts/round5-full-audit-20261016/CASIA_E3_CDCN_OFFICIAL_JOINT_BCE_seed42_20261015T203645Z/best.ckpt",
+      "canonical_path": "evidence/face-pad/runs/CASIA_E3_CDCN_OFFICIAL_JOINT_BCE_seed42_20261015T203645Z/best.ckpt",
+      "sha256": "0e63d29420f1d7d816ea203ff35db03dc60ed6245cb86d7a5a332f32ddcffe8f",
+      "bytes": 9028786
+    },
+    {
+      "previous_path": "artifacts/round5-full-audit-20261016/CASIA_E3_CDCN_OFFICIAL_JOINT_BCE_seed42_20261015T203645Z/best_stage_01_joint.ckpt",
+      "canonical_path": "evidence/face-pad/runs/CASIA_E3_CDCN_OFFICIAL_JOINT_BCE_seed42_20261015T203645Z/best_stage_01_joint.ckpt",
+      "sha256": "0e63d29420f1d7d816ea203ff35db03dc60ed6245cb86d7a5a332f32ddcffe8f",
+      "bytes": 9028786
+    },
+    {
+      "previous_path": "artifacts/round5-full-audit-20261016/CASIA_E3_CDCN_OFFICIAL_JOINT_BCE_seed42_20261015T203645Z/checkpoint_selection.json",
+      "canonical_path": "evidence/face-pad/runs/CASIA_E3_CDCN_OFFICIAL_JOINT_BCE_seed42_20261015T203645Z/checkpoint_selection.json",
+      "sha256": "cc66eb90e4d3fdebdfc6287f801843a03a0838e412644b3ad6387fa24f0a995a",
+      "bytes": 417
+    },
+    {
+      "previous_path": "artifacts/round5-full-audit-20261016/CASIA_E3_CDCN_OFFICIAL_JOINT_BCE_seed42_20261015T203645Z/config.yaml",
+      "canonical_path": "evidence/face-pad/runs/CASIA_E3_CDCN_OFFICIAL_JOINT_BCE_seed42_20261015T203645Z/config.yaml",
+      "sha256": "0877306f04c6fcae3d0cf2a02df238471ec7289f518f13760ed37c3a527be87b",
+      "bytes": 992
+    },
+    {
+      "previous_path": "artifacts/round5-full-audit-20261016/CASIA_E3_CDCN_OFFICIAL_JOINT_BCE_seed42_20261015T203645Z/depth_input_snapshot.json",
+      "canonical_path": "evidence/face-pad/runs/CASIA_E3_CDCN_OFFICIAL_JOINT_BCE_seed42_20261015T203645Z/depth_input_snapshot.json",
+      "sha256": "ac62a81c337a64bc411fc350a8fa8aa728f243ccc613cb9a2795dcb38c0c164d",
+      "bytes": 3342048
+    },
+    {
+      "previous_path": "artifacts/round5-full-audit-20261016/CASIA_E3_CDCN_OFFICIAL_JOINT_BCE_seed42_20261015T203645Z/depth_val_errors.csv",
+      "canonical_path": "evidence/face-pad/runs/CASIA_E3_CDCN_OFFICIAL_JOINT_BCE_seed42_20261015T203645Z/depth_val_errors.csv",
+      "sha256": "e71e3821c93c3f1bd507eda045d8b4b253ac08d42bd728921cff906f8402ac19",
+      "bytes": 64714
+    },
+    {
+      "previous_path": "artifacts/round5-full-audit-20261016/CASIA_E3_CDCN_OFFICIAL_JOINT_BCE_seed42_20261015T203645Z/depth_val_metrics.json",
+      "canonical_path": "evidence/face-pad/runs/CASIA_E3_CDCN_OFFICIAL_JOINT_BCE_seed42_20261015T203645Z/depth_val_metrics.json",
+      "sha256": "46c4f141442c370a46b1e5df3d334a84c3aff0b3101165869ca9d62c6ea6939d",
+      "bytes": 886
+    },
+    {
+      "previous_path": "artifacts/round5-full-audit-20261016/CASIA_E3_CDCN_OFFICIAL_JOINT_BCE_seed42_20261015T203645Z/environment.txt",
+      "canonical_path": "evidence/face-pad/runs/CASIA_E3_CDCN_OFFICIAL_JOINT_BCE_seed42_20261015T203645Z/environment.txt",
+      "sha256": "17c483de67896d8cf4c1461d9a489c0325d2c1025ea467090a7a018e6899c73d",
+      "bytes": 135
+    },
+    {
+      "previous_path": "artifacts/round5-full-audit-20261016/CASIA_E3_CDCN_OFFICIAL_JOINT_BCE_seed42_20261015T203645Z/initial_checkpoint.json",
+      "canonical_path": "evidence/face-pad/runs/CASIA_E3_CDCN_OFFICIAL_JOINT_BCE_seed42_20261015T203645Z/initial_checkpoint.json",
+      "sha256": "c8b98c155f8a5fe83570ff982c79b1ccb2e3038c4afea28a90a15d258348a387",
+      "bytes": 190
+    },
+    {
+      "previous_path": "artifacts/round5-full-audit-20261016/CASIA_E3_CDCN_OFFICIAL_JOINT_BCE_seed42_20261015T203645Z/manifest_checksum.json",
+      "canonical_path": "evidence/face-pad/runs/CASIA_E3_CDCN_OFFICIAL_JOINT_BCE_seed42_20261015T203645Z/manifest_checksum.json",
+      "sha256": "d9b63098591bf9cfa7b0716ed941e73c30542d0f48453a4f20b5c048895d9b8b",
+      "bytes": 82
+    },
+    {
+      "previous_path": "artifacts/round5-full-audit-20261016/CASIA_E3_CDCN_OFFICIAL_JOINT_BCE_seed42_20261015T203645Z/metrics.json",
+      "canonical_path": "evidence/face-pad/runs/CASIA_E3_CDCN_OFFICIAL_JOINT_BCE_seed42_20261015T203645Z/metrics.json",
+      "sha256": "d7e66f425074b9f756cb0be2e31144aff67fbdc39d23aa784e205b280f2f1cf6",
+      "bytes": 112
+    },
+    {
+      "previous_path": "artifacts/round5-full-audit-20261016/CASIA_E3_CDCN_OFFICIAL_JOINT_BCE_seed42_20261015T203645Z/model_provenance.json",
+      "canonical_path": "evidence/face-pad/runs/CASIA_E3_CDCN_OFFICIAL_JOINT_BCE_seed42_20261015T203645Z/model_provenance.json",
+      "sha256": "b1221bd1ad06258d7d22ed6a497aefc9808d9015dcaf58d5d2a44efca92d4e35",
+      "bytes": 974
+    },
+    {
+      "previous_path": "artifacts/round5-full-audit-20261016/CASIA_E3_CDCN_OFFICIAL_JOINT_BCE_seed42_20261015T203645Z/threshold.json",
+      "canonical_path": "evidence/face-pad/runs/CASIA_E3_CDCN_OFFICIAL_JOINT_BCE_seed42_20261015T203645Z/threshold.json",
+      "sha256": "91e43ecd2b764f3223f76ae6f780eadd477bca814a3db1fea0698123eb5c6277",
+      "bytes": 63
+    },
+    {
+      "previous_path": "artifacts/round5-full-audit-20261016/CASIA_E3_CDCN_OFFICIAL_JOINT_BCE_seed42_20261015T203645Z/train_log.csv",
+      "canonical_path": "evidence/face-pad/runs/CASIA_E3_CDCN_OFFICIAL_JOINT_BCE_seed42_20261015T203645Z/train_log.csv",
+      "sha256": "6244c95cc72560c9e64164e73d670c2fce4fda77ec7fdc754753328e0daef0a7",
+      "bytes": 1148
+    },
+    {
+      "previous_path": "artifacts/round5-full-audit-20261016/CASIA_E3_CDCN_OFFICIAL_JOINT_BCE_seed42_20261015T203645Z/val_frame_scores.csv",
+      "canonical_path": "evidence/face-pad/runs/CASIA_E3_CDCN_OFFICIAL_JOINT_BCE_seed42_20261015T203645Z/val_frame_scores.csv",
+      "sha256": "d89bd6d369ac2654983fc90c390fc4c375fa39ba725b3a0f5074524231ae1220",
+      "bytes": 56482
+    },
+    {
+      "previous_path": "artifacts/round5-full-audit-20261016/CASIA_E3_CDCN_OFFICIAL_JOINT_BCE_seed42_20261015T203645Z/val_scores.csv",
+      "canonical_path": "evidence/face-pad/runs/CASIA_E3_CDCN_OFFICIAL_JOINT_BCE_seed42_20261015T203645Z/val_scores.csv",
+      "sha256": "9babb9c118607a9a720f83e26f6ab6f796520b21714ed6ee43bc7af0fcd848c5",
+      "bytes": 1788
+    },
+    {
+      "previous_path": "artifacts/round5-full-audit-20261016/CASIA_E3B_CDCN_OFFICIAL_STAGED_BCE_seed42_20261015T204943Z/best.ckpt",
+      "canonical_path": "evidence/face-pad/runs/CASIA_E3B_CDCN_OFFICIAL_STAGED_BCE_seed42_20261015T204943Z/best.ckpt",
+      "sha256": "a633af9634fde80a5916c1b9cc35f869354742b677ce104a69d4febff0d6f85b",
+      "bytes": 9028978
+    },
+    {
+      "previous_path": "artifacts/round5-full-audit-20261016/CASIA_E3B_CDCN_OFFICIAL_STAGED_BCE_seed42_20261015T204943Z/best_stage_01_depth.ckpt",
+      "canonical_path": "evidence/face-pad/runs/CASIA_E3B_CDCN_OFFICIAL_STAGED_BCE_seed42_20261015T204943Z/best_stage_01_depth.ckpt",
+      "sha256": "2f8730862772dbea1b78b8d8faaf8ec21cc4b191d325afe7d0d95207a2788e48",
+      "bytes": 9028978
+    },
+    {
+      "previous_path": "artifacts/round5-full-audit-20261016/CASIA_E3B_CDCN_OFFICIAL_STAGED_BCE_seed42_20261015T204943Z/best_stage_02_head.ckpt",
+      "canonical_path": "evidence/face-pad/runs/CASIA_E3B_CDCN_OFFICIAL_STAGED_BCE_seed42_20261015T204943Z/best_stage_02_head.ckpt",
+      "sha256": "705e34d45987615ba8443243294120dd6c01ca2c2e18605d6bff8a777b16377e",
+      "bytes": 9028893
+    },
+    {
+      "previous_path": "artifacts/round5-full-audit-20261016/CASIA_E3B_CDCN_OFFICIAL_STAGED_BCE_seed42_20261015T204943Z/best_stage_03_joint.ckpt",
+      "canonical_path": "evidence/face-pad/runs/CASIA_E3B_CDCN_OFFICIAL_STAGED_BCE_seed42_20261015T204943Z/best_stage_03_joint.ckpt",
+      "sha256": "a633af9634fde80a5916c1b9cc35f869354742b677ce104a69d4febff0d6f85b",
+      "bytes": 9028978
+    },
+    {
+      "previous_path": "artifacts/round5-full-audit-20261016/CASIA_E3B_CDCN_OFFICIAL_STAGED_BCE_seed42_20261015T204943Z/checkpoint_selection.json",
+      "canonical_path": "evidence/face-pad/runs/CASIA_E3B_CDCN_OFFICIAL_STAGED_BCE_seed42_20261015T204943Z/checkpoint_selection.json",
+      "sha256": "95de59e99e3d7c94abd5f932c7491505494f31f39552a718953d569ab5e8c5e9",
+      "bytes": 879
+    },
+    {
+      "previous_path": "artifacts/round5-full-audit-20261016/CASIA_E3B_CDCN_OFFICIAL_STAGED_BCE_seed42_20261015T204943Z/config.yaml",
+      "canonical_path": "evidence/face-pad/runs/CASIA_E3B_CDCN_OFFICIAL_STAGED_BCE_seed42_20261015T204943Z/config.yaml",
+      "sha256": "2310ba00cf4191ada38883a9956f77a87ddbfd14f6064a354e5facabd91dd85b",
+      "bytes": 1082
+    },
+    {
+      "previous_path": "artifacts/round5-full-audit-20261016/CASIA_E3B_CDCN_OFFICIAL_STAGED_BCE_seed42_20261015T204943Z/depth_input_snapshot.json",
+      "canonical_path": "evidence/face-pad/runs/CASIA_E3B_CDCN_OFFICIAL_STAGED_BCE_seed42_20261015T204943Z/depth_input_snapshot.json",
+      "sha256": "b076a6bf4e0b8614580fd5ad46f55aa443a4c04312de5bf3b20eb3402a5ed8ac",
+      "bytes": 3342048
+    },
+    {
+      "previous_path": "artifacts/round5-full-audit-20261016/CASIA_E3B_CDCN_OFFICIAL_STAGED_BCE_seed42_20261015T204943Z/depth_val_errors.csv",
+      "canonical_path": "evidence/face-pad/runs/CASIA_E3B_CDCN_OFFICIAL_STAGED_BCE_seed42_20261015T204943Z/depth_val_errors.csv",
+      "sha256": "7e9d8786efa520493779ce5a64661fa3a2a6b4b351b9a8204a28ee907491f2a9",
+      "bytes": 64963
+    },
+    {
+      "previous_path": "artifacts/round5-full-audit-20261016/CASIA_E3B_CDCN_OFFICIAL_STAGED_BCE_seed42_20261015T204943Z/depth_val_metrics.json",
+      "canonical_path": "evidence/face-pad/runs/CASIA_E3B_CDCN_OFFICIAL_STAGED_BCE_seed42_20261015T204943Z/depth_val_metrics.json",
+      "sha256": "e0a86e27f629cdd001c457eac3ab6748df64c2141edd51c5691c529778c07146",
+      "bytes": 886
+    },
+    {
+      "previous_path": "artifacts/round5-full-audit-20261016/CASIA_E3B_CDCN_OFFICIAL_STAGED_BCE_seed42_20261015T204943Z/environment.txt",
+      "canonical_path": "evidence/face-pad/runs/CASIA_E3B_CDCN_OFFICIAL_STAGED_BCE_seed42_20261015T204943Z/environment.txt",
+      "sha256": "17c483de67896d8cf4c1461d9a489c0325d2c1025ea467090a7a018e6899c73d",
+      "bytes": 135
+    },
+    {
+      "previous_path": "artifacts/round5-full-audit-20261016/CASIA_E3B_CDCN_OFFICIAL_STAGED_BCE_seed42_20261015T204943Z/initial_checkpoint.json",
+      "canonical_path": "evidence/face-pad/runs/CASIA_E3B_CDCN_OFFICIAL_STAGED_BCE_seed42_20261015T204943Z/initial_checkpoint.json",
+      "sha256": "c8b98c155f8a5fe83570ff982c79b1ccb2e3038c4afea28a90a15d258348a387",
+      "bytes": 190
+    },
+    {
+      "previous_path": "artifacts/round5-full-audit-20261016/CASIA_E3B_CDCN_OFFICIAL_STAGED_BCE_seed42_20261015T204943Z/manifest_checksum.json",
+      "canonical_path": "evidence/face-pad/runs/CASIA_E3B_CDCN_OFFICIAL_STAGED_BCE_seed42_20261015T204943Z/manifest_checksum.json",
+      "sha256": "d9b63098591bf9cfa7b0716ed941e73c30542d0f48453a4f20b5c048895d9b8b",
+      "bytes": 82
+    },
+    {
+      "previous_path": "artifacts/round5-full-audit-20261016/CASIA_E3B_CDCN_OFFICIAL_STAGED_BCE_seed42_20261015T204943Z/metrics.json",
+      "canonical_path": "evidence/face-pad/runs/CASIA_E3B_CDCN_OFFICIAL_STAGED_BCE_seed42_20261015T204943Z/metrics.json",
+      "sha256": "305d63706005b8140fd87914125c6f91f169273133c23d09b7a4dc976760d445",
+      "bytes": 112
+    },
+    {
+      "previous_path": "artifacts/round5-full-audit-20261016/CASIA_E3B_CDCN_OFFICIAL_STAGED_BCE_seed42_20261015T204943Z/model_provenance.json",
+      "canonical_path": "evidence/face-pad/runs/CASIA_E3B_CDCN_OFFICIAL_STAGED_BCE_seed42_20261015T204943Z/model_provenance.json",
+      "sha256": "b1221bd1ad06258d7d22ed6a497aefc9808d9015dcaf58d5d2a44efca92d4e35",
+      "bytes": 974
+    },
+    {
+      "previous_path": "artifacts/round5-full-audit-20261016/CASIA_E3B_CDCN_OFFICIAL_STAGED_BCE_seed42_20261015T204943Z/threshold.json",
+      "canonical_path": "evidence/face-pad/runs/CASIA_E3B_CDCN_OFFICIAL_STAGED_BCE_seed42_20261015T204943Z/threshold.json",
+      "sha256": "a1f455e4370e30315276d88d582783b494e9955e0545ed35b523b5337d217dcc",
+      "bytes": 63
+    },
+    {
+      "previous_path": "artifacts/round5-full-audit-20261016/CASIA_E3B_CDCN_OFFICIAL_STAGED_BCE_seed42_20261015T204943Z/train_log.csv",
+      "canonical_path": "evidence/face-pad/runs/CASIA_E3B_CDCN_OFFICIAL_STAGED_BCE_seed42_20261015T204943Z/train_log.csv",
+      "sha256": "108a12d09599183759b87d3a9d298bc5a4272ac3a49d145506ee331cf5281ca5",
+      "bytes": 1153
+    },
+    {
+      "previous_path": "artifacts/round5-full-audit-20261016/CASIA_E3B_CDCN_OFFICIAL_STAGED_BCE_seed42_20261015T204943Z/val_frame_scores.csv",
+      "canonical_path": "evidence/face-pad/runs/CASIA_E3B_CDCN_OFFICIAL_STAGED_BCE_seed42_20261015T204943Z/val_frame_scores.csv",
+      "sha256": "a0411d774c40054f67707dfa72fed9dd8bbc3c74074d9fda33837b49b8756d9a",
+      "bytes": 56483
+    },
+    {
+      "previous_path": "artifacts/round5-full-audit-20261016/CASIA_E3B_CDCN_OFFICIAL_STAGED_BCE_seed42_20261015T204943Z/val_scores.csv",
+      "canonical_path": "evidence/face-pad/runs/CASIA_E3B_CDCN_OFFICIAL_STAGED_BCE_seed42_20261015T204943Z/val_scores.csv",
+      "sha256": "2c7fd73d87311cb045856196bc84ac6ab0510e6e7aed8a9c09f956df255ac559",
+      "bytes": 1784
+    },
+    {
+      "previous_path": "artifacts/round5-full-audit-20261016/CASIA_E4_CDCN_OFFICIAL_STAGED_FOCAL_seed42_20261015T210039Z/best.ckpt",
+      "canonical_path": "evidence/face-pad/runs/CASIA_E4_CDCN_OFFICIAL_STAGED_FOCAL_seed42_20261015T210039Z/best.ckpt",
+      "sha256": "5dd4bda1153fe79fcfe590eb488c70dd63d39e89421729b88ad9d36140154231",
+      "bytes": 9029042
+    },
+    {
+      "previous_path": "artifacts/round5-full-audit-20261016/CASIA_E4_CDCN_OFFICIAL_STAGED_FOCAL_seed42_20261015T210039Z/best_stage_01_depth.ckpt",
+      "canonical_path": "evidence/face-pad/runs/CASIA_E4_CDCN_OFFICIAL_STAGED_FOCAL_seed42_20261015T210039Z/best_stage_01_depth.ckpt",
+      "sha256": "60766bbc28da867c20c93641aa54f0aa21cde49cf46018f2949354f9fbe035e5",
+      "bytes": 9029042
+    },
+    {
+      "previous_path": "artifacts/round5-full-audit-20261016/CASIA_E4_CDCN_OFFICIAL_STAGED_FOCAL_seed42_20261015T210039Z/best_stage_02_head.ckpt",
+      "canonical_path": "evidence/face-pad/runs/CASIA_E4_CDCN_OFFICIAL_STAGED_FOCAL_seed42_20261015T210039Z/best_stage_02_head.ckpt",
+      "sha256": "4066b3df528391aafd74efa2b2c4bfc15fe34bf0fe1d1aeb39d72fa6b2ddb8ea",
+      "bytes": 9028957
+    },
+    {
+      "previous_path": "artifacts/round5-full-audit-20261016/CASIA_E4_CDCN_OFFICIAL_STAGED_FOCAL_seed42_20261015T210039Z/best_stage_03_joint.ckpt",
+      "canonical_path": "evidence/face-pad/runs/CASIA_E4_CDCN_OFFICIAL_STAGED_FOCAL_seed42_20261015T210039Z/best_stage_03_joint.ckpt",
+      "sha256": "5dd4bda1153fe79fcfe590eb488c70dd63d39e89421729b88ad9d36140154231",
+      "bytes": 9029042
+    },
+    {
+      "previous_path": "artifacts/round5-full-audit-20261016/CASIA_E4_CDCN_OFFICIAL_STAGED_FOCAL_seed42_20261015T210039Z/checkpoint_selection.json",
+      "canonical_path": "evidence/face-pad/runs/CASIA_E4_CDCN_OFFICIAL_STAGED_FOCAL_seed42_20261015T210039Z/checkpoint_selection.json",
+      "sha256": "6dc232a0897d587fd21df8b779ed7744e1d87fd276f9f712cb74d3d5b66ebbac",
+      "bytes": 881
+    },
+    {
+      "previous_path": "artifacts/round5-full-audit-20261016/CASIA_E4_CDCN_OFFICIAL_STAGED_FOCAL_seed42_20261015T210039Z/config.yaml",
+      "canonical_path": "evidence/face-pad/runs/CASIA_E4_CDCN_OFFICIAL_STAGED_FOCAL_seed42_20261015T210039Z/config.yaml",
+      "sha256": "733e91a27b93894ed6e3bae20b0a3ee99562abdca4a0a8be630e4eaa96a3edc5",
+      "bytes": 1112
+    },
+    {
+      "previous_path": "artifacts/round5-full-audit-20261016/CASIA_E4_CDCN_OFFICIAL_STAGED_FOCAL_seed42_20261015T210039Z/depth_input_snapshot.json",
+      "canonical_path": "evidence/face-pad/runs/CASIA_E4_CDCN_OFFICIAL_STAGED_FOCAL_seed42_20261015T210039Z/depth_input_snapshot.json",
+      "sha256": "f74c667539b3d2adc9b22f480bb142e212184d31db5e9807576e728f84efca50",
+      "bytes": 3342048
+    },
+    {
+      "previous_path": "artifacts/round5-full-audit-20261016/CASIA_E4_CDCN_OFFICIAL_STAGED_FOCAL_seed42_20261015T210039Z/depth_val_errors.csv",
+      "canonical_path": "evidence/face-pad/runs/CASIA_E4_CDCN_OFFICIAL_STAGED_FOCAL_seed42_20261015T210039Z/depth_val_errors.csv",
+      "sha256": "2bdf074d63bd67c291c7f4149656b9d196101e57c25d42728d0bd05ff869b1b6",
+      "bytes": 64259
+    },
+    {
+      "previous_path": "artifacts/round5-full-audit-20261016/CASIA_E4_CDCN_OFFICIAL_STAGED_FOCAL_seed42_20261015T210039Z/depth_val_metrics.json",
+      "canonical_path": "evidence/face-pad/runs/CASIA_E4_CDCN_OFFICIAL_STAGED_FOCAL_seed42_20261015T210039Z/depth_val_metrics.json",
+      "sha256": "c16e7eca895b04de94d2f449c1cb2920559afb2af883ffae0e3e6fcc1d115b91",
+      "bytes": 886
+    },
+    {
+      "previous_path": "artifacts/round5-full-audit-20261016/CASIA_E4_CDCN_OFFICIAL_STAGED_FOCAL_seed42_20261015T210039Z/environment.txt",
+      "canonical_path": "evidence/face-pad/runs/CASIA_E4_CDCN_OFFICIAL_STAGED_FOCAL_seed42_20261015T210039Z/environment.txt",
+      "sha256": "17c483de67896d8cf4c1461d9a489c0325d2c1025ea467090a7a018e6899c73d",
+      "bytes": 135
+    },
+    {
+      "previous_path": "artifacts/round5-full-audit-20261016/CASIA_E4_CDCN_OFFICIAL_STAGED_FOCAL_seed42_20261015T210039Z/initial_checkpoint.json",
+      "canonical_path": "evidence/face-pad/runs/CASIA_E4_CDCN_OFFICIAL_STAGED_FOCAL_seed42_20261015T210039Z/initial_checkpoint.json",
+      "sha256": "c8b98c155f8a5fe83570ff982c79b1ccb2e3038c4afea28a90a15d258348a387",
+      "bytes": 190
+    },
+    {
+      "previous_path": "artifacts/round5-full-audit-20261016/CASIA_E4_CDCN_OFFICIAL_STAGED_FOCAL_seed42_20261015T210039Z/manifest_checksum.json",
+      "canonical_path": "evidence/face-pad/runs/CASIA_E4_CDCN_OFFICIAL_STAGED_FOCAL_seed42_20261015T210039Z/manifest_checksum.json",
+      "sha256": "d9b63098591bf9cfa7b0716ed941e73c30542d0f48453a4f20b5c048895d9b8b",
+      "bytes": 82
+    },
+    {
+      "previous_path": "artifacts/round5-full-audit-20261016/CASIA_E4_CDCN_OFFICIAL_STAGED_FOCAL_seed42_20261015T210039Z/metrics.json",
+      "canonical_path": "evidence/face-pad/runs/CASIA_E4_CDCN_OFFICIAL_STAGED_FOCAL_seed42_20261015T210039Z/metrics.json",
+      "sha256": "4feb12550f255c00cc54cfa504df62ef321691aaf036f5b7ade29a6b19f46739",
+      "bytes": 111
+    },
+    {
+      "previous_path": "artifacts/round5-full-audit-20261016/CASIA_E4_CDCN_OFFICIAL_STAGED_FOCAL_seed42_20261015T210039Z/model_provenance.json",
+      "canonical_path": "evidence/face-pad/runs/CASIA_E4_CDCN_OFFICIAL_STAGED_FOCAL_seed42_20261015T210039Z/model_provenance.json",
+      "sha256": "b1221bd1ad06258d7d22ed6a497aefc9808d9015dcaf58d5d2a44efca92d4e35",
+      "bytes": 974
+    },
+    {
+      "previous_path": "artifacts/round5-full-audit-20261016/CASIA_E4_CDCN_OFFICIAL_STAGED_FOCAL_seed42_20261015T210039Z/threshold.json",
+      "canonical_path": "evidence/face-pad/runs/CASIA_E4_CDCN_OFFICIAL_STAGED_FOCAL_seed42_20261015T210039Z/threshold.json",
+      "sha256": "612a88ec9d8d076a1cdfadca434d1dd78dcec373624903769ce239ef0f2f4f8e",
+      "bytes": 62
+    },
+    {
+      "previous_path": "artifacts/round5-full-audit-20261016/CASIA_E4_CDCN_OFFICIAL_STAGED_FOCAL_seed42_20261015T210039Z/train_log.csv",
+      "canonical_path": "evidence/face-pad/runs/CASIA_E4_CDCN_OFFICIAL_STAGED_FOCAL_seed42_20261015T210039Z/train_log.csv",
+      "sha256": "72948b85ae88ac0bfda7375b2a5cbe8da6b5b1939f88a1baa7b5a44671435f7d",
+      "bytes": 1161
+    },
+    {
+      "previous_path": "artifacts/round5-full-audit-20261016/CASIA_E4_CDCN_OFFICIAL_STAGED_FOCAL_seed42_20261015T210039Z/val_frame_scores.csv",
+      "canonical_path": "evidence/face-pad/runs/CASIA_E4_CDCN_OFFICIAL_STAGED_FOCAL_seed42_20261015T210039Z/val_frame_scores.csv",
+      "sha256": "c55f56604a6b12a33ae97b90ea72ba460af571e08e0fc164969ecbc481841fc8",
+      "bytes": 55583
+    },
+    {
+      "previous_path": "artifacts/round5-full-audit-20261016/CASIA_E4_CDCN_OFFICIAL_STAGED_FOCAL_seed42_20261015T210039Z/val_scores.csv",
+      "canonical_path": "evidence/face-pad/runs/CASIA_E4_CDCN_OFFICIAL_STAGED_FOCAL_seed42_20261015T210039Z/val_scores.csv",
+      "sha256": "669be4e88b563640fcf37f964d03cebb88c3fc264ccf6030b3d24ba3f79d868a",
+      "bytes": 1749
+    },
+    {
+      "previous_path": "artifacts/research-audit-20261016/drive-snapshot/runs/CASIA_E0_BCE_5E_seed42_20260920T082941Z/best.ckpt",
+      "canonical_path": "evidence/face-pad/runs/CASIA_E0_BCE_5E_seed42_20260920T082941Z/best.ckpt",
+      "sha256": "b8057fc7f7b3cce74fca079377f09ece1277dc9c8bfd10bb25f78b507c83502c",
+      "bytes": 6202025
+    },
+    {
+      "previous_path": "artifacts/research-audit-20261016/drive-snapshot/runs/CASIA_E0_BCE_5E_seed42_20260920T082941Z/config.yaml",
+      "canonical_path": "evidence/face-pad/runs/CASIA_E0_BCE_5E_seed42_20260920T082941Z/config.yaml",
+      "sha256": "64b5758279c11fdb699bac76ea5806194b7053003ba85b4797e5c6ca76ea512d",
+      "bytes": 415
+    },
+    {
+      "previous_path": "artifacts/research-audit-20261016/drive-snapshot/runs/CASIA_E0_BCE_5E_seed42_20260920T082941Z/environment.txt",
+      "canonical_path": "evidence/face-pad/runs/CASIA_E0_BCE_5E_seed42_20260920T082941Z/environment.txt",
+      "sha256": "9d0a225d83b68a406f03b9c896cafc0e5375f160b5fe58f838c9b9c15bee2321",
+      "bytes": 135
+    },
+    {
+      "previous_path": "artifacts/research-audit-20261016/drive-snapshot/runs/CASIA_E0_BCE_5E_seed42_20260920T082941Z/manifest_checksum.json",
+      "canonical_path": "evidence/face-pad/runs/CASIA_E0_BCE_5E_seed42_20260920T082941Z/manifest_checksum.json",
+      "sha256": "f65be3a7f35705af98b0efcb93e11f18768102728395389f2a585c167b8aa08d",
+      "bytes": 82
+    },
+    {
+      "previous_path": "artifacts/research-audit-20261016/drive-snapshot/runs/CASIA_E0_BCE_5E_seed42_20260920T082941Z/metrics.json",
+      "canonical_path": "evidence/face-pad/runs/CASIA_E0_BCE_5E_seed42_20260920T082941Z/metrics.json",
+      "sha256": "8b0b8e126fa7a779596d6d0bd93d45a31be6b92c03207ff19c677878d8ce24f8",
+      "bytes": 112
+    },
+    {
+      "previous_path": "artifacts/research-audit-20261016/drive-snapshot/runs/CASIA_E0_BCE_5E_seed42_20260920T082941Z/test_error_analysis.csv",
+      "canonical_path": "evidence/face-pad/runs/CASIA_E0_BCE_5E_seed42_20260920T082941Z/test_error_analysis.csv",
+      "sha256": "f2f09c1d4113ca20c0ed2c093a8258b5e836a337234a42c7cb084b2c4d0eaed7",
+      "bytes": 25227
+    },
+    {
+      "previous_path": "artifacts/research-audit-20261016/drive-snapshot/runs/CASIA_E0_BCE_5E_seed42_20260920T082941Z/test_false_rejects.csv",
+      "canonical_path": "evidence/face-pad/runs/CASIA_E0_BCE_5E_seed42_20260920T082941Z/test_false_rejects.csv",
+      "sha256": "1d7693dd26b433364569c179de8d635294415863421017500dacbbaa5908e24a",
+      "bytes": 708
+    },
+    {
+      "previous_path": "artifacts/research-audit-20261016/drive-snapshot/runs/CASIA_E0_BCE_5E_seed42_20260920T082941Z/test_frame_scores.csv",
+      "canonical_path": "evidence/face-pad/runs/CASIA_E0_BCE_5E_seed42_20260920T082941Z/test_frame_scores.csv",
+      "sha256": "63fd5c301114ced79b9b08f68287b110a13cd23d8ce5d7018560b627f96fd790",
+      "bytes": 427680
+    },
+    {
+      "previous_path": "artifacts/research-audit-20261016/drive-snapshot/runs/CASIA_E0_BCE_5E_seed42_20260920T082941Z/test_metrics.json",
+      "canonical_path": "evidence/face-pad/runs/CASIA_E0_BCE_5E_seed42_20260920T082941Z/test_metrics.json",
+      "sha256": "f25089b2b201992ab594d92eed450685bba3aa9ba1b78e38ccd3bd866fd7b5ca",
+      "bytes": 175
+    },
+    {
+      "previous_path": "artifacts/research-audit-20261016/drive-snapshot/runs/CASIA_E0_BCE_5E_seed42_20260920T082941Z/test_scores.csv",
+      "canonical_path": "evidence/face-pad/runs/CASIA_E0_BCE_5E_seed42_20260920T082941Z/test_scores.csv",
+      "sha256": "41612ea1f8996d7d0182321aec3a4ab937f6a350d028bddfe8b922278bfd734e",
+      "bytes": 13437
+    },
+    {
+      "previous_path": "artifacts/research-audit-20261016/drive-snapshot/runs/CASIA_E0_BCE_5E_seed42_20260920T082941Z/threshold.json",
+      "canonical_path": "evidence/face-pad/runs/CASIA_E0_BCE_5E_seed42_20260920T082941Z/threshold.json",
+      "sha256": "446012e4662dcfb1272a81f42de2d7feda582ccae92123d80f5f872707b2f7cf",
+      "bytes": 63
+    },
+    {
+      "previous_path": "artifacts/research-audit-20261016/drive-snapshot/runs/CASIA_E0_BCE_5E_seed42_20260920T082941Z/train_log.csv",
+      "canonical_path": "evidence/face-pad/runs/CASIA_E0_BCE_5E_seed42_20260920T082941Z/train_log.csv",
+      "sha256": "d359c31d98eaf8f270b5ea490cc7ac3d26425e2fe2852f387182af53e26ea9ea",
+      "bytes": 277
+    },
+    {
+      "previous_path": "artifacts/research-audit-20261016/drive-snapshot/runs/CASIA_E0_BCE_5E_seed42_20260920T082941Z/val_frame_scores.csv",
+      "canonical_path": "evidence/face-pad/runs/CASIA_E0_BCE_5E_seed42_20260920T082941Z/val_frame_scores.csv",
+      "sha256": "79cfd3b670b68bd8a619cf4d42b9c75805ccf816bb8a37082212cc8a9a80d0bb",
+      "bytes": 57082
+    },
+    {
+      "previous_path": "artifacts/research-audit-20261016/drive-snapshot/runs/CASIA_E0_BCE_5E_seed42_20260920T082941Z/val_scores.csv",
+      "canonical_path": "evidence/face-pad/runs/CASIA_E0_BCE_5E_seed42_20260920T082941Z/val_scores.csv",
+      "sha256": "cbec50adb6b73a31a22d89860e71b5249ff3c5e1c3c81386ff660086a7901114",
+      "bytes": 1819
+    },
+    {
+      "previous_path": "artifacts/research-audit-20261016/drive-snapshot/runs/CASIA_E1_CDCN_OFFICIAL_seed42_20260921T114029Z/best.ckpt",
+      "canonical_path": "evidence/face-pad/runs/CASIA_E1_CDCN_OFFICIAL_seed42_20260921T114029Z/best.ckpt",
+      "sha256": "679810c001e526cafed8685fe731a7d5c539fd3fb9c5a9fb31725b7dbdf57024",
+      "bytes": 9015451
+    },
+    {
+      "previous_path": "artifacts/research-audit-20261016/drive-snapshot/runs/CASIA_E1_CDCN_OFFICIAL_seed42_20260921T114029Z/config.yaml",
+      "canonical_path": "evidence/face-pad/runs/CASIA_E1_CDCN_OFFICIAL_seed42_20260921T114029Z/config.yaml",
+      "sha256": "bea4dd0a2ab157aa0e74958ecaafaa45681855f46a1c9543ccb6effe08e7d819",
+      "bytes": 658
+    },
+    {
+      "previous_path": "artifacts/research-audit-20261016/drive-snapshot/runs/CASIA_E1_CDCN_OFFICIAL_seed42_20260921T114029Z/depth_input_snapshot.json",
+      "canonical_path": "evidence/face-pad/runs/CASIA_E1_CDCN_OFFICIAL_seed42_20260921T114029Z/depth_input_snapshot.json",
+      "sha256": "c23192c84d94b60ec0ea1a49bb45b09e68b6f34ea0bfc0f0c7f86cd72f421b79",
+      "bytes": 3341904
+    },
+    {
+      "previous_path": "artifacts/research-audit-20261016/drive-snapshot/runs/CASIA_E1_CDCN_OFFICIAL_seed42_20260921T114029Z/environment.txt",
+      "canonical_path": "evidence/face-pad/runs/CASIA_E1_CDCN_OFFICIAL_seed42_20260921T114029Z/environment.txt",
+      "sha256": "9d0a225d83b68a406f03b9c896cafc0e5375f160b5fe58f838c9b9c15bee2321",
+      "bytes": 135
+    },
+    {
+      "previous_path": "artifacts/research-audit-20261016/drive-snapshot/runs/CASIA_E1_CDCN_OFFICIAL_seed42_20260921T114029Z/manifest_checksum.json",
+      "canonical_path": "evidence/face-pad/runs/CASIA_E1_CDCN_OFFICIAL_seed42_20260921T114029Z/manifest_checksum.json",
+      "sha256": "d9b63098591bf9cfa7b0716ed941e73c30542d0f48453a4f20b5c048895d9b8b",
+      "bytes": 82
+    },
+    {
+      "previous_path": "artifacts/research-audit-20261016/drive-snapshot/runs/CASIA_E1_CDCN_OFFICIAL_seed42_20260921T114029Z/metrics.json",
+      "canonical_path": "evidence/face-pad/runs/CASIA_E1_CDCN_OFFICIAL_seed42_20260921T114029Z/metrics.json",
+      "sha256": "f14a4bf8faa078469bed3ac0045678f1488ff1178a7741b2e0b1fe87490d0905",
+      "bytes": 112
+    },
+    {
+      "previous_path": "artifacts/research-audit-20261016/drive-snapshot/runs/CASIA_E1_CDCN_OFFICIAL_seed42_20260921T114029Z/model_provenance.json",
+      "canonical_path": "evidence/face-pad/runs/CASIA_E1_CDCN_OFFICIAL_seed42_20260921T114029Z/model_provenance.json",
+      "sha256": "bf692af3b875c28fc993dd777ece480bac81f79011746562f93e98292d187fe4",
+      "bytes": 893
+    },
+    {
+      "previous_path": "artifacts/research-audit-20261016/drive-snapshot/runs/CASIA_E1_CDCN_OFFICIAL_seed42_20260921T114029Z/test_frame_scores.csv",
+      "canonical_path": "evidence/face-pad/runs/CASIA_E1_CDCN_OFFICIAL_seed42_20260921T114029Z/test_frame_scores.csv",
+      "sha256": "f5f0f9c8fbb29290fc3f4ea65e96c93f7e1748c62c720086b120b15fb7371615",
+      "bytes": 412660
+    },
+    {
+      "previous_path": "artifacts/research-audit-20261016/drive-snapshot/runs/CASIA_E1_CDCN_OFFICIAL_seed42_20260921T114029Z/test_metrics.json",
+      "canonical_path": "evidence/face-pad/runs/CASIA_E1_CDCN_OFFICIAL_seed42_20260921T114029Z/test_metrics.json",
+      "sha256": "3e8f84d1f1f85ec62c567a54b8178ec3e16270c95c69a26598727ec077ec3c63",
+      "bytes": 178
+    },
+    {
+      "previous_path": "artifacts/research-audit-20261016/drive-snapshot/runs/CASIA_E1_CDCN_OFFICIAL_seed42_20260921T114029Z/test_scores.csv",
+      "canonical_path": "evidence/face-pad/runs/CASIA_E1_CDCN_OFFICIAL_seed42_20260921T114029Z/test_scores.csv",
+      "sha256": "48df61d9a1d1249c7ef8b25e0853f75c56f8d0d99af5f8da92ac77abe5198368",
+      "bytes": 13198
+    },
+    {
+      "previous_path": "artifacts/research-audit-20261016/drive-snapshot/runs/CASIA_E1_CDCN_OFFICIAL_seed42_20260921T114029Z/threshold.json",
+      "canonical_path": "evidence/face-pad/runs/CASIA_E1_CDCN_OFFICIAL_seed42_20260921T114029Z/threshold.json",
+      "sha256": "3b7d640081f53f5f6ae5ff38dfbabb3bca0f1bbb98891a41f353a9122de2e34b",
+      "bytes": 63
+    },
+    {
+      "previous_path": "artifacts/research-audit-20261016/drive-snapshot/runs/CASIA_E1_CDCN_OFFICIAL_seed42_20260921T114029Z/train_log.csv",
+      "canonical_path": "evidence/face-pad/runs/CASIA_E1_CDCN_OFFICIAL_seed42_20260921T114029Z/train_log.csv",
+      "sha256": "fd06ffa174282ae678019da2ca8c13ac18c2fe4280a07713317866358e5464e0",
+      "bytes": 1528
+    },
+    {
+      "previous_path": "artifacts/research-audit-20261016/drive-snapshot/runs/CASIA_E1_CDCN_OFFICIAL_seed42_20260921T114029Z/val_frame_scores.csv",
+      "canonical_path": "evidence/face-pad/runs/CASIA_E1_CDCN_OFFICIAL_seed42_20260921T114029Z/val_frame_scores.csv",
+      "sha256": "83b1a20ed97325acf5058f46ec86c557134d3ce8f5c8b7e72f40ef39f62fbeb2",
+      "bytes": 55115
+    },
+    {
+      "previous_path": "artifacts/research-audit-20261016/drive-snapshot/runs/CASIA_E1_CDCN_OFFICIAL_seed42_20260921T114029Z/val_scores.csv",
+      "canonical_path": "evidence/face-pad/runs/CASIA_E1_CDCN_OFFICIAL_seed42_20260921T114029Z/val_scores.csv",
+      "sha256": "36193c3fe41fd336e6fb018620addbd34a161cbdbf10fb0f1fbb9d750f7215cc",
+      "bytes": 1787
+    },
+    {
+      "previous_path": "artifacts/research-audit-20261016/drive-snapshot/runs/CASIA_E2_CDCN_OFFICIAL_HEAD_FROZEN_seed42_20261001T155213Z/best.ckpt",
+      "canonical_path": "evidence/face-pad/runs/CASIA_E2_CDCN_OFFICIAL_HEAD_FROZEN_seed42_20261001T155213Z/best.ckpt",
+      "sha256": "a49d7c717e4cde27eac075de2d848c8816df3d27fcb0c01ea76ef752e15ff1b5",
+      "bytes": 9023671
+    },
+    {
+      "previous_path": "artifacts/research-audit-20261016/drive-snapshot/runs/CASIA_E2_CDCN_OFFICIAL_HEAD_FROZEN_seed42_20261001T155213Z/comparison_freeze.json",
+      "canonical_path": "evidence/face-pad/runs/CASIA_E2_CDCN_OFFICIAL_HEAD_FROZEN_seed42_20261001T155213Z/comparison_freeze.json",
+      "sha256": "cb1a663250f712ccd8a124e627ca497262a26646c6a5264d70989b6d1932a0d5",
+      "bytes": 436
+    },
+    {
+      "previous_path": "artifacts/research-audit-20261016/drive-snapshot/runs/CASIA_E2_CDCN_OFFICIAL_HEAD_FROZEN_seed42_20261001T155213Z/config.yaml",
+      "canonical_path": "evidence/face-pad/runs/CASIA_E2_CDCN_OFFICIAL_HEAD_FROZEN_seed42_20261001T155213Z/config.yaml",
+      "sha256": "4bf85370a27160104ac990c3fe9655155755b8823a27204d80878c056c3b7323",
+      "bytes": 706
+    },
+    {
+      "previous_path": "artifacts/research-audit-20261016/drive-snapshot/runs/CASIA_E2_CDCN_OFFICIAL_HEAD_FROZEN_seed42_20261001T155213Z/environment.txt",
+      "canonical_path": "evidence/face-pad/runs/CASIA_E2_CDCN_OFFICIAL_HEAD_FROZEN_seed42_20261001T155213Z/environment.txt",
+      "sha256": "9d0a225d83b68a406f03b9c896cafc0e5375f160b5fe58f838c9b9c15bee2321",
+      "bytes": 135
+    },
+    {
+      "previous_path": "artifacts/research-audit-20261016/drive-snapshot/runs/CASIA_E2_CDCN_OFFICIAL_HEAD_FROZEN_seed42_20261001T155213Z/initial_checkpoint.json",
+      "canonical_path": "evidence/face-pad/runs/CASIA_E2_CDCN_OFFICIAL_HEAD_FROZEN_seed42_20261001T155213Z/initial_checkpoint.json",
+      "sha256": "c8b98c155f8a5fe83570ff982c79b1ccb2e3038c4afea28a90a15d258348a387",
+      "bytes": 190
+    },
+    {
+      "previous_path": "artifacts/research-audit-20261016/drive-snapshot/runs/CASIA_E2_CDCN_OFFICIAL_HEAD_FROZEN_seed42_20261001T155213Z/manifest_checksum.json",
+      "canonical_path": "evidence/face-pad/runs/CASIA_E2_CDCN_OFFICIAL_HEAD_FROZEN_seed42_20261001T155213Z/manifest_checksum.json",
+      "sha256": "d9b63098591bf9cfa7b0716ed941e73c30542d0f48453a4f20b5c048895d9b8b",
+      "bytes": 82
+    },
+    {
+      "previous_path": "artifacts/research-audit-20261016/drive-snapshot/runs/CASIA_E2_CDCN_OFFICIAL_HEAD_FROZEN_seed42_20261001T155213Z/metrics.json",
+      "canonical_path": "evidence/face-pad/runs/CASIA_E2_CDCN_OFFICIAL_HEAD_FROZEN_seed42_20261001T155213Z/metrics.json",
+      "sha256": "c52b178ba6cb43de1d7d49900c5873efec32980d11ac8fd9120517de121b81be",
+      "bytes": 112
+    },
+    {
+      "previous_path": "artifacts/research-audit-20261016/drive-snapshot/runs/CASIA_E2_CDCN_OFFICIAL_HEAD_FROZEN_seed42_20261001T155213Z/model_provenance.json",
+      "canonical_path": "evidence/face-pad/runs/CASIA_E2_CDCN_OFFICIAL_HEAD_FROZEN_seed42_20261001T155213Z/model_provenance.json",
+      "sha256": "b1221bd1ad06258d7d22ed6a497aefc9808d9015dcaf58d5d2a44efca92d4e35",
+      "bytes": 974
+    },
+    {
+      "previous_path": "artifacts/research-audit-20261016/drive-snapshot/runs/CASIA_E2_CDCN_OFFICIAL_HEAD_FROZEN_seed42_20261001T155213Z/test_frame_scores.csv",
+      "canonical_path": "evidence/face-pad/runs/CASIA_E2_CDCN_OFFICIAL_HEAD_FROZEN_seed42_20261001T155213Z/test_frame_scores.csv",
+      "sha256": "ad458840c7c21a65d7a8698e0b7b375c14baaab746b0010e513f37b200bcd09f",
+      "bytes": 422996
+    },
+    {
+      "previous_path": "artifacts/research-audit-20261016/drive-snapshot/runs/CASIA_E2_CDCN_OFFICIAL_HEAD_FROZEN_seed42_20261001T155213Z/test_metrics.json",
+      "canonical_path": "evidence/face-pad/runs/CASIA_E2_CDCN_OFFICIAL_HEAD_FROZEN_seed42_20261001T155213Z/test_metrics.json",
+      "sha256": "74ae4baa2f159d6b46e3ae5fa2a35e535c0a96d881f8c3dd404516e332b6ee7f",
+      "bytes": 177
+    },
+    {
+      "previous_path": "artifacts/research-audit-20261016/drive-snapshot/runs/CASIA_E2_CDCN_OFFICIAL_HEAD_FROZEN_seed42_20261001T155213Z/test_scores.csv",
+      "canonical_path": "evidence/face-pad/runs/CASIA_E2_CDCN_OFFICIAL_HEAD_FROZEN_seed42_20261001T155213Z/test_scores.csv",
+      "sha256": "cc04c03dcc6b577bce548a98b6d93730ab5af63b30b4c6f9c6380adca761c0ba",
+      "bytes": 13216
+    },
+    {
+      "previous_path": "artifacts/research-audit-20261016/drive-snapshot/runs/CASIA_E2_CDCN_OFFICIAL_HEAD_FROZEN_seed42_20261001T155213Z/threshold.json",
+      "canonical_path": "evidence/face-pad/runs/CASIA_E2_CDCN_OFFICIAL_HEAD_FROZEN_seed42_20261001T155213Z/threshold.json",
+      "sha256": "5cf33d07f116e6bf1a907112e2d844d5d669a7299b71cb9f21bce862e60c19dd",
+      "bytes": 63
+    },
+    {
+      "previous_path": "artifacts/research-audit-20261016/drive-snapshot/runs/CASIA_E2_CDCN_OFFICIAL_HEAD_FROZEN_seed42_20261001T155213Z/train_log.csv",
+      "canonical_path": "evidence/face-pad/runs/CASIA_E2_CDCN_OFFICIAL_HEAD_FROZEN_seed42_20261001T155213Z/train_log.csv",
+      "sha256": "7e0727a26c0fb14318b12bf580b75add9c59d90cd6f968c7e0327ae729cea127",
+      "bytes": 523
+    },
+    {
+      "previous_path": "artifacts/research-audit-20261016/drive-snapshot/runs/CASIA_E2_CDCN_OFFICIAL_HEAD_FROZEN_seed42_20261001T155213Z/val_frame_scores.csv",
+      "canonical_path": "evidence/face-pad/runs/CASIA_E2_CDCN_OFFICIAL_HEAD_FROZEN_seed42_20261001T155213Z/val_frame_scores.csv",
+      "sha256": "4f18eb495efee0baf6937092bfe5eb7ddb814c3258e672a313c68146a7482922",
+      "bytes": 56462
+    },
+    {
+      "previous_path": "artifacts/research-audit-20261016/drive-snapshot/runs/CASIA_E2_CDCN_OFFICIAL_HEAD_FROZEN_seed42_20261001T155213Z/val_scores.csv",
+      "canonical_path": "evidence/face-pad/runs/CASIA_E2_CDCN_OFFICIAL_HEAD_FROZEN_seed42_20261001T155213Z/val_scores.csv",
+      "sha256": "3d6d01b9cff269e9d3badb0db1881120e539645c7a3714c6adde11c0a2cdcd21",
+      "bytes": 1785
+    }
+  ]
+}

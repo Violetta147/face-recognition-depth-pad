@@ -101,7 +101,7 @@ Việc dùng BCE ở checkpoint không phụ thuộc ACER đang hòa hay không.
 
 ## 5. EXP-01 — Số liệu validation tính lại
 
-Nguồn trực tiếp: val_frame_scores.csv và val_scores.csv trong ba run thuộc [round5-full-audit-20261016](../../../artifacts/round5-full-audit-20261016/). Hash từng tệp và công thức được lưu tại [MINH_CHUNG_VALIDATION.json](MINH_CHUNG_VALIDATION.json).
+Nguồn trực tiếp: val_frame_scores.csv và val_scores.csv trong ba run thuộc [nguồn run chuẩn](../../../evidence/face-pad/runs/). Hash từng tệp và công thức được lưu tại [MINH_CHUNG_VALIDATION.json](MINH_CHUNG_VALIDATION.json).
 
 Phép tính dùng log tự nhiên, đọc score đã lưu, giới hạn p trong [10^-15, 1-10^-15]. BCE trung bình hai lớp = (BCE live + BCE attack)/2. Brier nhị phân = trung bình (p-y)^2. Focal chung dùng alpha_live=0,25, alpha_attack=0,75, gamma=2 cho cả ba ứng viên. Đây không phải so BCE của một nhánh với Focal của nhánh khác.
 

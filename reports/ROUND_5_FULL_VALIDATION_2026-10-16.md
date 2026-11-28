@@ -82,3 +82,9 @@ hash hiện tại và không ghi đè freeze khác nội dung.
 Sau đó đối chiếu E0/E1/E2 với ba nhánh mới, phân tích paired errors và chi phí,
 chuẩn bị Lượt 6 nhiều seed. CASIA test đã được quan sát từ lượt trước, nên đây
 vẫn là kết quả phát triển của nhóm. Báo cáo Word đầy đủ tiếp tục tạm dừng.
+
+
+Ghi chú vị trí tệp ngày 28/11/2026: các bản sao run đã đối chiếu SHA-256
+được hợp nhất về `evidence/face-pad/runs/`. Đường dẫn snapshot trong phần
+lịch sử ghi nơi kiểm toán ban đầu. Tra ánh xạ từng tệp tại
+`docs/EVIDENCE_LOCATIONS.json`; không thay đổi số liệu, hash hoặc quy tắc chọn.

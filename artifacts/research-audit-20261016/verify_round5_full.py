@@ -50,7 +50,7 @@ def close_dict(first, second):
 
 manifest = csv(BASE / 'reports/casia_fasd_debug_with_depth.csv')
 expected_rows = manifest.loc[manifest.split == 'val', ['sample_id', 'video_id', 'label']].sort_values('sample_id').reset_index(drop=True)
-e1_snapshot = js(BASE / 'runs/CASIA_E1_CDCN_OFFICIAL_seed42_20260921T114029Z/depth_input_snapshot.json')
+e1_snapshot = js(ROOT / 'evidence/face-pad/runs/CASIA_E1_CDCN_OFFICIAL_seed42_20260921T114029Z/depth_input_snapshot.json')
 results = {}
 for variant, name in RUNS.items():
     source = DRIVE / 'runs' / name

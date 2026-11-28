@@ -88,3 +88,9 @@ chốt và lời thuyết trình nằm ở `artifacts/presentations/`. Bản gi�
 của gói code có thể không còn tại máy nguồn; các ZIP nguồn tương ứng vẫn giữ
 để phục hồi đúng phiên bản. Không cần chép môi trường hoặc bản giải nén thử
 từ máy nguồn để phát triển tiếp.
+
+
+Ghi chú vị trí tệp ngày 28/11/2026: các bản sao run đã đối chiếu SHA-256
+được hợp nhất về `evidence/face-pad/runs/`. Đường dẫn snapshot trong phần
+lịch sử ghi nơi kiểm toán ban đầu. Tra ánh xạ từng tệp tại
+`docs/EVIDENCE_LOCATIONS.json`; không thay đổi số liệu, hash hoặc quy tắc chọn.
