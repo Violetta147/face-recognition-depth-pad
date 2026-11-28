@@ -2,6 +2,19 @@
 
 **Phạm vi cập nhật 26/11/2026.** Dự án nghiên cứu Face PAD. Xác thực sinh trắc học khuôn mặt là bối cảnh ứng dụng. [Quyết định phạm vi](../reviews/defense_readthrough_20261114/QUYET_DINH.md).
 
+## Cập nhật tinh gọn bằng chứng — 28/11/2026
+
+Đã chuyển 95 bản sao kết quả sang D, giữ nguyên hash và các run chuẩn ở
+`evidence/face-pad/runs`. [Vị trí và ánh xạ](../EVIDENCE_LAYOUT.md).
+Không đổi số liệu, checkpoint selection, threshold hoặc hyperparameter.
+Đã kiểm hash với bản khóa Lượt 5 và reference Lượt 6; 22 test liên quan qua.
+
+Việc hợp nhất thông tin chưa hoàn tất. Lab và Final-Workspace vẫn ở đường
+C ban đầu. [Nhật ký trạng thái](../REPO_CONSOLIDATION.md) phân biệt việc đã
+làm với phần còn mở. Trang [trạng thái](../research/STATE.md) đang đối chiếu,
+không phải Data Lock cuối cùng. Không chạy thêm thực nghiệm hoặc tạo hồ sơ
+nộp từ các đề xuất trong tài liệu kiểm toán.
+
 ## Cập nhật triển khai nhánh đối chứng — 28/11/2026
 
 Đã thêm [runner PRNet mới và hướng dẫn](../PRNET_NEW_BRANCH_IMPLEMENTATION.md)
