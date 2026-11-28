@@ -4,6 +4,7 @@ from __future__ import annotations
 import importlib.util
 import json
 from pathlib import Path
+import sys
 import pytest
 
 
@@ -21,7 +22,13 @@ def _load_ep200_module():
     spec = importlib.util.spec_from_file_location("cdcn_prnet_locked_test_ep200", script_path)
     assert spec is not None and spec.loader is not None
     module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
+    scripts_dir = str(REPO_ROOT / "scripts")
+    sys.path.insert(0, scripts_dir)
+    try:
+        spec.loader.exec_module(module)
+    finally:
+        if sys.path and sys.path[0] == scripts_dir:
+            sys.path.pop(0)
     return module
 
 
@@ -210,17 +217,35 @@ def test_ep200_lock_matches_script() -> None:
     assert lock["architecture_source_commit"] == mod.OFFICIAL_CDCN_PROVENANCE["git_commit"]
 
 
+def test_oulu_prnet_ep200_matches_locked_metrics() -> None:
+    ssot = json.loads(SSOT_JSON_PATH.read_text(encoding="utf-8"))
+    raw = _load_json("outputs/oulu_prnet_p1_ep200_20261129/test_metrics.json")
+
+    ep200 = ssot["branches"]["branch_c_oulu_prnet"]["locked_test_ep200"]
+    assert ep200["status"] == "VERIFIED"
+    assert ep200["run_id"] == "1795891049402413932"
+    assert ep200["threshold_from_dev"] == pytest.approx(raw["threshold_from_dev"], rel=1e-12, abs=1e-12)
+    assert ep200["test_scores_sha256"] == raw["test_scores_sha256"]
+    assert ep200["test_assets_manifest_sha256"] == raw["test_assets_manifest_sha256"]
+    assert ep200["test"] == raw["test"]
+    for key, val in raw["test_oulu_max_audit"].items():
+        assert ep200["test_oulu_max_audit"][key] == pytest.approx(val, rel=1e-12, abs=1e-12)
+
+
 def test_markdown_audit_invariants() -> None:
     md = SSOT_MD_PATH.read_text(encoding="utf-8")
     for token in (
         "mtcnn",
         "0,5556%",
-        "PENDING_COLAB_RUN",
+        "VERIFIED",
+        "2,7083%",
+        "2,9167%",
+        "0,9990625",
         "E1-Lite",
         "DG61",
         "attempt-1795853596942624587",
     ):
         assert token in md, f"Missing required token in SOURCE_OF_TRUTH.md: {token}"
 
-    for forbidden in ("facenet-pytorch", "Drive FUSE"):
+    for forbidden in ("facenet-pytorch", "Drive FUSE", "PENDING_COLAB_RUN"):
         assert forbidden not in md, f"Forbidden outdated phrase found in SOURCE_OF_TRUTH.md: {forbidden}"

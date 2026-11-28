@@ -14,7 +14,7 @@
     "ms01_ms02_redesign": "STOP",
     "cross_branch_pooling": "PROHIBITED",
     "dg61_review2_policy": "BRIEF_FACTUAL_3_TO_4_SENTENCES_GIT_PROVENANCE_SEP_OCT_2026_AND_SHA256",
-    "paper_selection_status": "PENDING_USER_CONFIRMATION",
+    "paper_selection_status": "CONFIRMED_PAPER_DEEP_PAD_DG56_AS_BASE",
     "repo_organization_principle": "LEAN_3_LAYER_ADAPT_EXISTING_NO_DUPLICATE_TEMPLATES"
   },
   "audit_corrections": {
@@ -445,11 +445,37 @@
         "ep250_ep300_log_only": "Observed in Colab logs; did not beat ep 200; stopped manually at ep 303 (recovery ep 300 in log); individual Dev ACER of ep 250/300 not verified on local Drive."
       },
       "locked_test_ep200": {
-        "status": "PENDING_COLAB_RUN",
+        "status": "VERIFIED",
+        "run_id": "1795891049402413932",
         "notebook": "notebooks/Face_PAD_OULU_NPU_CDCN_PRNet_Locked_Test_Epoch200.ipynb",
         "test_cache_readonly": "G:/My Drive/face-pad/cdcn-prnet-train-pilot-p1/test-cache/0b7b46e9586477eb911e",
-        "output_dir_template": "G:/My Drive/face-pad-lab/cdcn-prnet-train-pilot-p1/locked-test-p1/epoch-0200-attempt-1795853596942624587/<run_id>/test/test_metrics.json",
-        "metrics": null
+        "output_dir": "G:/My Drive/face-pad-lab/cdcn-prnet-train-pilot-p1/locked-test-p1/epoch-0200-attempt-1795853596942624587/1795891049402413932/test",
+        "local_audit_copy": "outputs/oulu_prnet_p1_ep200_20261129/test_metrics.json",
+        "threshold_from_dev": 0.0025530895218253136,
+        "test_assets_manifest_sha256": "3039bbbc4add68ede678ca6c7099d1c034462f390f305ba9dac312d40e07fa6f",
+        "test_scores_sha256": "1add241362b69cf1b79952630490e5f314942f26b2f73663fa211f9fdf2de285",
+        "test": {
+          "apcer_pooled": 0.004166666666666667,
+          "bpcer": 0.05,
+          "acer_pooled": 0.027083333333333334,
+          "live_rejected": 6,
+          "live_total": 120,
+          "attack_accepted": 2,
+          "attack_total": 480
+        },
+        "test_oulu_max_audit": {
+          "bpcer": 0.05,
+          "apcer_print": 0.008333333333333333,
+          "apcer_replay": 0.0,
+          "apcer_max": 0.008333333333333333,
+          "acer_max": 0.029166666666666667,
+          "auc": 0.9990625000000001
+        },
+        "score_seconds": 221.952,
+        "device": "cuda",
+        "gpu": "Tesla T4",
+        "torch": "2.14.1+cu130",
+        "opencv": "4.14.0"
       }
     }
   },
@@ -472,6 +498,7 @@
     "round6_cost_json": "reports/ROUND_6_COST_RESULTS_2026-10-22.json",
     "bootstrap_json": "reports/defense_20261115/KHOANG_BOOTSTRAP.json",
     "oulu_prnet_ep100_audit_json": "outputs/oulu_prnet_p1_20261122/audit/audit.json",
+    "oulu_prnet_ep200_metrics_json": "outputs/oulu_prnet_p1_ep200_20261129/test_metrics.json",
     "experiment_registry_csv": "docs/research/EXPERIMENT_REGISTRY.csv"
   }
 }

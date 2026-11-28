@@ -27,7 +27,7 @@ Liệu một classification head nhẹ (`DepthHead`: **+1.265 tham số** = **+0
 | **Thiết kế lại `MS01/MS02`** | `STOP` | Không thiết kế lại pipeline hay áp quy tắc hồi tố lên dữ liệu lịch sử; không tự mở training mới. |
 | **Gộp 3 nhánh thực nghiệm** | `PROHIBITED` | Tuyệt đối không gộp Branch A, B, C vào cùng 1 bảng xếp hạng (khác dataset, crop/sampling, scorer, phép so sánh ngưỡng `>=` vs `>`, và công thức APCER). |
 | **Xử lý `DG61` (Review 2 `29/10`)** | `BRIEF_FACTUAL_3_TO_4_SENTENCES_GIT_PROVENANCE_SEP_OCT_2026_AND_SHA256` | Viết đúng 1 mục ngắn gọn, điềm tĩnh (3–4 câu) xác nhận nguồn gốc thuộc Nhóm 01 theo lịch sử Git tháng 09–10/2026 và SHA-256, không sa đà tranh cãi. |
-| **Chọn bản Paper IEEE chính** | `PENDING_USER_CONFIRMATION` | Đối chiếu provenance và trình phương án để người dùng chốt; không tự gắn nhãn một tệp là "bản người dùng đã chọn" khi chưa có xác nhận. |
+| **Chọn bản Paper IEEE chính** | `CONFIRMED_PAPER_DEEP_PAD_DG56_AS_BASE` | Đã chốt dùng `Paper_Deep_PAD_DG56.docx` làm nền biên tập (giữ 7 tinh chỉnh DG56 có chỉnh mục IV.A, xóa bôi vàng `#FFF3C4`, lọc nhật ký AI, bổ sung Nhánh B & Nhánh C Ep 100/Ep 200). |
 | **Tổ chức repo tinh gọn** | `LEAN_3_LAYER_ADAPT_EXISTING_NO_DUPLICATE_TEMPLATES` | Áp dụng nguyên tắc 3 lớp tối giản từ thực tiễn dự án: tận dụng tệp sẵn có, không tạo tệp trùng lặp. |
 
 ---
@@ -125,8 +125,13 @@ Nguồn: [audit.json](file:///c:/Users/LAPTOP%20T&T/VIOLETTA/Documents/DeepFace-
 | **Ep 100** (`train-1794973542248985819`) | A100-80GB | `0,9722` (`7/720`) | `1,1111` (`2/180`) | `1,0417` | `0,999475` | `0,000716` | `3,3333` (`16/480`) | `10,0000` (`12/120`) | **`6,6667`** *(audit max: `7,2917%`)* | `0,985260` |
 | **Ep 102** (`L4 smoke`) | L4 24GB | `1,2500` (`9/720`) | `2,2222` (`4/180`) | `1,7361` | `—` | `0,002561` | `—` | `—` | `—` | `—` |
 | **Ep 150** (`L4 cont`) | L4 24GB | `0,5556` (`4/720`) | `1,1111` (`2/180`) | `0,8333` | `0,999846` | `0,002079` | `—` | `—` | `—` | `—` |
-| **Ep 200 Best Dev** (`attempt-1795853596942624587`) | L4 24GB | `0,5556` (`4/720`) | `0,5556` (`1/180`) | **`0,5556`** | `0,999823` | `0,002553` | **`PENDING_COLAB_RUN`** | `PENDING` | `PENDING` | `PENDING` |
+| **Ep 200 Best Dev & Locked Test** (`attempt-1795853596942624587`, `1795891049402413932`) | L4 train → T4 Test | `0,5556%` (`4/720`) | `0,5556%` (`1/180`) | **`0,5556%`** | `0,999823` | `0,002553` | **`0,4167%`** (`2/480`) | **`5,0000%`** (`6/120`) | **`2,7083%`** *(audit max: `2,9167%`)* | **`0,9990625`** |
 
+- **Đối chiếu trực tiếp Locked Test Ep 200 vs Ep 100 (`600` video — `120` live, `240` print, `240` replay):**
+  - `APCER_pooled`: `3,3333%` (`16/480`) → **`0,4167%`** (`2/480`, giảm `2,9167` đ%); `APCER_print`: `4,5833%` (`11/240`) → **`0,8333%`** (`2/240`); `APCER_replay`: `2,0833%` (`5/240`) → **`0,0000%`** (`0/240`).
+  - `BPCER`: `10,0000%` (`12/120`) → **`5,0000%`** (`6/120`, giảm `5,0000` đ%).
+  - `ACER_pooled`: `6,6667%` → **`2,7083%`** (giảm `3,9583` đ%); `ACER_max`: `7,2917%` → **`2,9167%`** (`APCER_max = 0,8333%`, giảm `4,3750` đ%); `Test AUC`: `0,985260` → **`0,9990625`**.
+  - **Giải thích tách bạch Dev vs Test & khác biệt với mốc `1,0%` trong bài gốc CDCN (CVPR 2020):** Mức `0,5556%` là kết quả trên tập Dev (`900` video, cùng phiên quay 1–2 với tập Train), còn mức `2,7083%` pooled (`2,9167%` max) là kết quả chấm khóa trên tập Test (`600` video thuộc phiên quay 3 tách biệt). Kết quả này cao hơn mốc `1,0%` công bố trong bài gốc vì phiên chạy này mới huấn luyện tới epoch `200/1.300` trên một seed đơn `43` (huấn luyện tiếp trên L4 FP32 và chấm Test khóa trên Tesla T4 FP32), chưa chạy hết lịch `1.300` epoch hay lấy trung bình nhiều seed.
 - **Ghi nhận Ep 250 / Ep 300 & dừng Ep 303:** Quan sát trong log Colab cho thấy các mốc **Ep 250** và **Ep 300** (recovery epoch 300) đã chạy, không vượt qua mốc Best Dev **Ep 200** (`0,5556%`), và phiên L4 dừng chủ động ở **epoch 303**. Các thư mục riêng của Ep 250/300 chưa có xác minh trên ổ `G:\My Drive` nên chỉ dùng đúng dữ kiện quan sát được từ log, không suy đoán nguyên nhân kỹ thuật ngoài bằng chứng.
 - **Chi tiết Ep 100 Locked Test (600v):** `print1`: `2/120`, `print2`: `9/120` (tổng print `11/240 = 4,5833%`), `replay1`: `3/120`, `replay2`: `2/120` (tổng replay `5/240 = 2,0833%`), `live`: `12/120` (`10,0000%`); Phone ACER_p dao động từ `4,375%` (Phone 2, 5) đến `10,625%` (Phone 3).
 
@@ -144,7 +149,7 @@ Nguồn: [EXPERIMENT_REGISTRY.csv](file:///c:/Users/LAPTOP%20T&T/VIOLETTA/Docume
 | **Kết quả CASIA 3-seed** | `E3` đạt ACER `3,70 ± 0,64%` so với `E1` `4,32 ± 2,16%` (`−0,62 ± 2,69` đ%, thắng 2/3 seed; tồn tại confound `budget / wd`). | *"E3 vượt trội nhất quán mọi seed trên CASIA."* |
 | **Kết quả OULU P1 Nhánh B** | Trên 1 seed `43` đối chứng cân bằng 3.000 steps & `wd=5e-5`, `E3_JOINT_BCE` giảm ACER_max từ `13,33%` xuống `7,08%` (`−6,25` đ%). | *"CDCN bị thay hoàn toàn trên OULU-NPU"* hoặc *"đây là transfer cross-dataset CASIA → OULU"*. |
 | **OULU P1 Protocol 1** | **Intra-dataset cross-session** (Train/Dev ở Session 1–2; Test ở Session 3 với 20 chủ thể tách biệt). | *"Cross-dataset benchmark"*. |
-| **Nhánh C Epoch 200** | Trên tập **Dev (900v)**, ACER đạt `0,5556%`; trạng thái Locked Test Ep 200 hiện là `PENDING_COLAB_RUN`. *(Chỉ cập nhật số Test sau khi có `test_metrics.json`)*. | **Tuyệt đối cấm** đem `0,5556%` Dev so sánh với **`1,0%` Test ACER** của CDCN CVPR 2020 hoặc gọi `0,5556%` là kết quả Test. |
+| **Nhánh C Epoch 200** | Trên tập **Dev (900v)**, ACER đạt `0,5556%`; trên **Test khóa (600v, `score > 0,002553`)**, đạt `ACER_pooled = 2,7083%`, `ACER_max = 2,9167%`, `AUC = 0,9990625` (`VERIFIED`). | **Tuyệt đối cấm** đem `0,5556%` Dev so sánh với **`1,0%` Test ACER** của CDCN CVPR 2020 hoặc dùng kết quả Test để chọn lại checkpoint/ngưỡng. |
 | **Chi phí suy luận** | Forward pass GPU A100 FP32 `batch=1`: `+0,0471 ms` p50 (`+0,7961%`) với `+1.265` tham số (`+0,0563%`). | *"Hệ thống realtime 168 FPS trên máy người dùng"* hoặc *"đạt tốc độ web/webcam 6 ms"*. |
 | **Gộp 3 nhánh** | Trình bày 3 bảng độc lập tương ứng với 3 nhánh A, B, C kèm chú thích khác biệt giao thức. | Gộp `2,78%` CASIA, `7,08%` OULU 3DDFA và `6,67%` OULU PRNet vào chung 1 bảng xếp hạng. |
 | **Ep 250 / Ep 300 L4** | Chỉ nêu sự kiện quan sát được: ep 250/300 & ep 303 dừng ghi nhận trong log, không vượt ep 200, chưa xác minh được thư mục riêng trên `G:\My Drive`. | Tự suy đoán lỗi đồng bộ phần mềm/FUSE khi chưa có log kiểm tra cụ thể. |
@@ -168,7 +173,7 @@ Nguồn: [EXPERIMENT_REGISTRY.csv](file:///c:/Users/LAPTOP%20T&T/VIOLETTA/Docume
 
 ### 8.1. Checklist sản phẩm nộp & khóa kiểm soát (`AGENTS.md` Rule 6)
 - [ ] **1. Báo cáo cuối kỳ DUT (`Report_Final`):** Đúng template DUT, phần nội dung chính `<= 50` trang (Ch1 `<= 15`, Ch2 `<= 25`, Ch3 `<= 20`), bảng đóng góp 2 thành viên có minh chứng Git/tài liệu, đã xóa sạch bôi vàng `#FFF3C4`, đường dẫn nội bộ Drive/Colab, mã băm SHA-256, run ID nội bộ và câu nhật ký AI (`notes/Quy_tac_chuan_hoa_van_phong_va_loc_nhat_ky_AI.md`).
-- [ ] **2. Paper IEEE & 02 Bản Giải trình độc lập (`Paper & Giải trình`):** 01 Paper IEEE 2 cột *(chờ người dùng xác nhận chọn bản chính)* + 01 Giải trình `19/10` + 01 Giải trình `29/10` (có mục `DG61` 3–4 câu).
+- [ ] **2. Paper IEEE & 02 Bản Giải trình độc lập (`Paper & Giải trình`):** 01 Paper IEEE 2 cột *(nền `Paper_Deep_PAD_DG56.docx` đã chốt)* + 01 Giải trình `19/10` + 01 Giải trình `29/10` (có mục `DG61` 3–4 câu).
 - [ ] **3. Bản in PDF gộp (`In_Bao_ve.pdf`):** Báo cáo cuối kỳ trước + Paper ở cuối, **không bìa gương**. *(Chỉ xuất sau khi người dùng duyệt nội dung).*
 - [ ] **4. Slide bảo vệ DUT (`Slide`):** Giữ bản `Deep-PAD - Nhóm 01 - Bảo vệ.pptx` (template DUT), `Bao_cao_DeepFace_PAD_Khong_HTML.pptx` (tiến độ Lượt 5), và `artifacts/presentations/DeepFace_PAD_Bao_cao_03-10-2026.pptx`; bản xuất lại PPTX phải cập nhật số Ep 200 Test sau khi người dùng duyệt nội dung.
 - [ ] **5. `Paper Tham khảo`**, **`Source Code`**, **`Dataset & Hướng dẫn`**: Kiểm đủ 6 thư mục trên Drive Nhóm 01.
@@ -189,7 +194,7 @@ Tham khảo mô hình tối giản 3 lớp cho dự án nghiên cứu đang hoà
 - Round 6 A100 Cost: `reports/ROUND_6_COST_RESULTS_2026-10-22.json` (`results_sha256`: `500a7a1a5a789e4de17326fd7b5b4aa3a3da29f031d3c64aa156ae56347a78f4`)
 - Cluster Bootstrap 20.000x: `reports/defense_20261115/KHOANG_BOOTSTRAP.json` (`rng_seed`: `20261113`, `replicates`: `20000`)
 - Branch C Ep 100 Audit: `outputs/oulu_prnet_p1_20261122/audit/audit.json` (`test_metrics.json` sha256: `aabf8668c95c6e85fbe47c3a77f4a5589c93236c819f18850309062d263be490`)
-- **Branch C Ep 200 Locked Test (`attempt-1795853596942624587`):**
+- **Branch C Ep 200 Locked Test (`attempt-1795853596942624587`, `VERIFIED`):**
   - Notebook chạy Colab GPU: [Face_PAD_OULU_NPU_CDCN_PRNet_Locked_Test_Epoch200.ipynb](file:///c:/Users/LAPTOP%20T&T/VIOLETTA/Documents/DeepFace-PAD/notebooks/Face_PAD_OULU_NPU_CDCN_PRNet_Locked_Test_Epoch200.ipynb)
   - Cache Test read-only (600/600 ZIPs): `G:/My Drive/face-pad/cdcn-prnet-train-pilot-p1/test-cache/0b7b46e9586477eb911e`
   - `checkpoint.pt` SHA-256: `cd909ab81d348daf2b4b972f2f11dc5c0cd4ba7053ff68fb8a2c72d754483903`
@@ -197,9 +202,10 @@ Tham khảo mô hình tối giản 3 lớp cho dự án nghiên cứu đang hoà
   - `assets_manifest_sha256`: `5fb7ca14a195e4fd6347475574519e4f1c59f79fda5890b9ee833a1586a4357d`
   - `protocol_sha256`: `efb3ada89450c8c1d447fa947c68d164e4e73001e24d06afbb16034f0da73d6d`
   - `threshold_from_dev`: `0.0025530895218253136`
-  - Thư mục đầu ra cô lập: `G:/My Drive/face-pad-lab/cdcn-prnet-train-pilot-p1/locked-test-p1/epoch-0200-attempt-1795853596942624587/<run_id>/test/test_metrics.json`
+  - Đầu ra Drive (`1795891049402413932`): `G:/My Drive/face-pad-lab/cdcn-prnet-train-pilot-p1/locked-test-p1/epoch-0200-attempt-1795853596942624587/1795891049402413932/test/test_metrics.json`
+  - Bản sao đối chiếu cục bộ: `outputs/oulu_prnet_p1_ep200_20261129/test_metrics.json` (`test_scores.csv` SHA-256: `1add241362b69cf1b79952630490e5f314942f26b2f73663fa211f9fdf2de285`; `test_assets_manifest_sha256`: `3039bbbc4add68ede678ca6c7099d1c034462f390f305ba9dac312d40e07fa6f`)
 
-### 9.2. Quy trình cập nhật ngay khi Colab Ep 200 Test hoàn tất
-1. Đọc trực tiếp `test_metrics.json` và `test_scores.csv` mới từ `G:\My Drive\face-pad-lab\...\locked-test-p1\epoch-0200-attempt-1795853596942624587\`.
-2. Cập nhật `branches.branch_c_oulu_prnet.locked_test_ep200` trong `SOURCE_OF_TRUTH.json` từ `"PENDING_COLAB_RUN"` sang `"VERIFIED"` và điền đầy đủ cả 2 chuẩn `test` (`APCER_pooled`, `ACER_pooled`) và `test_oulu_max_audit` (`APCER_max`, `ACER_max`) cùng `auc`, `test_scores.csv` SHA-256.
-3. Đồng bộ Bảng Mục 5.4 trong `SOURCE_OF_TRUTH.md`, chạy lại `pytest tests/test_source_of_truth.py`, rồi chuyển sang xuất bộ hồ sơ sau khi người dùng duyệt nội dung.
+### 9.2. Trạng thái hoàn tất cập nhật Ep 200 Test (`VERIFIED`)
+1. Đã tải và xác minh `test_metrics.json`, `test_scores.csv` và `test_lock.json` từ Drive (`1795891049402413932`), tính lại khớp 600/600 video và SHA-256 `1add241362b69cf1b79952630490e5f314942f26b2f73663fa211f9fdf2de285`.
+2. Đã cập nhật `branches.branch_c_oulu_prnet.locked_test_ep200` trong `SOURCE_OF_TRUTH.json` sang `"VERIFIED"` và đồng bộ Bảng Mục 5.4 trong `SOURCE_OF_TRUTH.md`.
+3. Chạy `pytest tests/test_source_of_truth.py` và hoàn thiện bộ hồ sơ Giai đoạn B chờ người dùng duyệt nội dung trước khi xuất `.pdf`/`.pptx`.
