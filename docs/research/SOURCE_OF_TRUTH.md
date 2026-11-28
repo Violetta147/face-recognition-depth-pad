@@ -11,6 +11,25 @@
 > [!IMPORTANT]
 > Đây là **nguồn sự thật duy nhất (Single Source of Truth)** đã đối chiếu 1-1 với 5 tệp JSON khóa chứng cứ trong repo và kịch bản khóa Test Epoch 200. Mọi bảng biểu trong Báo cáo cuối kỳ DUT, Paper IEEE, 02 bản Giải trình `19/10` & `29/10` và Slide bảo vệ bắt buộc phải khớp với tài liệu này.
 
+### 1.1. Bảng Ma trận Trạng thái Thực nghiệm (Methods × Seeds × Datasets)
+
+| Nhánh / Phương pháp | Tập dữ liệu | Seed 42 / 43 / 44 / 45 | Kết quả Test chính | Trạng thái |
+|---|---|---|---|---|
+| **Nhánh A — E0 (MobileNetV3-Small)** | CASIA-FASD (3DDFA V2, 360v) | `42`: ✓ · `43–45`: — | ACER `5,56%` · AUC `0,9980` | `VERIFIED` |
+| **Nhánh A — E1 (CDCN mean-depth)** | CASIA-FASD (3DDFA V2, 360v) | `42`: ✓ · `43`: ✓ · `44`: ✓ · `45`: ✓ | s42: `2,78%` · 3-seed (`43–45`): `4,32 ± 2,16%` | `VERIFIED` |
+| **Nhánh A — E2 (CDCN + DepthHead frozen)** | CASIA-FASD (3DDFA V2, 360v) | `42`: ✓ · `43–45`: — | ACER `2,78%` (`863/64.620` cặp đảo thứ tự) | `VERIFIED` |
+| **Nhánh A — E3 (CDCN + DepthHead joint BCE)** | CASIA-FASD (3DDFA V2, 360v) | `42`: ✓ · `43`: ✓ · `44`: ✓ · `45`: ✓ | s42: `5,00%` · 3-seed: `3,70 ± 0,64%` (`Δ = −0,62 ± 2,69` đ%) | `VERIFIED` |
+| **Nhánh A — E3b / E4 (Staged BCE / Focal)** | CASIA-FASD (3DDFA V2, 360v) | `42`: ✓ · `43–45`: — | E3b `5,00%` · E4 `4,44%` (AUC `0,9966`) | `VERIFIED` (s42) / `DEFERRED` (multi-seed) |
+| **Nhánh A — E1-Lite (lịch sử)** | CASIA-FASD (3DDFA V2, 360v) | `42`: ✓ | ACER `14,07%` | `RETIRED` (loại khỏi bảng chính) |
+| **Nhánh A — CASIA 5-fold CV** | CASIA-FASD (20 chủ thể Train/Val) | — | Chưa chạy (giữ hướng tiếp theo) | `DEFERRED` (xem mục 2.2) |
+| **Nhánh B — E0 (MobileNetV3-Small)** | OULU-NPU P1 (3DDFA V2, 600v) | `43`: ✓ · `42/44/45`: — | `ACER_max` `16,25%` · AUC `0,9790` | `VERIFIED` |
+| **Nhánh B — E1_CONTINUE vs E3_JOINT_BCE (3.000 steps, wd=5e-5)** | OULU-NPU P1 (3DDFA V2, 600v) | `43`: ✓ · `44–45`: Đang chạy (NB-4) | s43: `13,33%` vs `7,08%` (`Δ = −6,25` đ%) | `VERIFIED` (s43) / `RUNNING_COLAB_NB4` (s44–45) |
+| **Nhánh C — CDCN Ep 100 (PRNet + MTCNN)** | OULU-NPU P1 (PRNet, 600v) | `43`: ✓ · `42/44/45`: — | `ACER_p` `6,67%` (max `7,29%`) · AUC `0,9853` | `VERIFIED` |
+| **Nhánh C — CDCN Ep 200 Best Dev → Locked Test** | OULU-NPU P1 (PRNet, 600v) | `43`: ✓ · `42/44/45`: — | Dev `0,56%` → Test `ACER_p` `2,71%` (max `2,92%`) · AUC `0,9991` | `VERIFIED` |
+| **Chéo bộ dữ liệu — E1 vs E3 & E4 (Zero-shot)** | CASIA-FASD → OULU-NPU P1 (600v) | `42` (E4), `43–45` (E1/E3): Đang chạy (NB-2) | Đang chờ JSON kết quả Colab | `RUNNING_COLAB_NB2` |
+
+*Lưu ý:* Ba nhánh A, B, C khác nhau về bộ dữ liệu, quy trình phát hiện/cắt mặt, cách tính điểm và quy tắc ngưỡng nên chỉ đặt chung để theo dõi trạng thái thực thi, tuyệt đối không dùng để xếp hạng chéo.
+
 ---
 
 ## 2. Câu Hỏi Nghiên Cứu Cốt Lõi & Các Quyết Định Đã Khóa Cứng
@@ -25,6 +44,7 @@ Liệu một classification head nhẹ (`DepthHead`: **+1.265 tham số** = **+0
 | **`E1-Lite`** (`CASIA_E1_CDCN_seed42_20260921T024300Z`, `ACER 14,07%`) | `DROP_FROM_MAIN_TABLES_AND_RETIRE` | Loại khỏi mọi bảng so sánh chính; chỉ ghi chú lịch sử nếu cần giải trình. |
 | **Webcam CPU Probe** (`i5-7200U`, `0,265` PAD FPS trên `live-03`) | `DROP_FROM_DEFENSE_DEMO_KEEP_AS_LIMITATION` | Không chạy demo trực tiếp khi bảo vệ; giữ làm bằng chứng hạn chế suy luận CPU; tuyệt đối không tính ACER từ 5 clip tự quay. |
 | **Thiết kế lại `MS01/MS02`** | `STOP` | Không thiết kế lại pipeline hay áp quy tắc hồi tố lên dữ liệu lịch sử; không tự mở training mới. |
+| **CASIA 5-Fold Cross-Validation** | `DEFERRED_TO_FUTURE_WORK` | Nhóm quyết định tạm hoãn thực nghiệm 5-fold cross-validation trên CASIA-FASD và giữ trong hướng nghiên cứu tiếp theo. Ban đầu, mục đích của 5-fold là kiểm tra xem kết quả có phụ thuộc vào cách chia tập Validation nhỏ trên CASIA-FASD hay không (mỗi fold 16 chủ thể Train và 4 chủ thể Val, chỉ `12` video Live nên sai thêm `1` video làm BPCER nhảy `8,33` điểm %). Hiện tại, nhóm đã có quyền truy cập và hoàn thành đánh giá trên bộ dữ liệu chính thức **OULU-NPU (Protocol 1)** vốn có giao thức tách phiên chuẩn quy định sẵn và tập Dev lớn hơn nhiều (`900` video với `180` video Live, gấp 15 lần CASIA Val). OULU-NPU **không thay thế** cho kiểm chứng 5-fold trên CASIA-FASD, nhưng xét mục tiêu trọng tâm ở giai đoạn hiện tại là kiểm chứng độ ổn định của phương pháp trên bộ dữ liệu có giao thức chuẩn và mẫu kiểm định lớn hơn, việc quay lại chạy 5-fold trên CASIA không còn cấp thiết bằng việc ưu tiên hoàn thiện đánh giá trên OULU-NPU. |
 | **Gộp 3 nhánh thực nghiệm** | `PROHIBITED` | Tuyệt đối không gộp Branch A, B, C vào cùng 1 bảng xếp hạng (khác dataset, crop/sampling, scorer, phép so sánh ngưỡng `>=` vs `>`, và công thức APCER). |
 | **Xử lý `DG61` (Review 2 `29/10`)** | `BRIEF_FACTUAL_3_TO_4_SENTENCES_GIT_PROVENANCE_SEP_OCT_2026_AND_SHA256` | Viết đúng 1 mục ngắn gọn, điềm tĩnh (3–4 câu) xác nhận nguồn gốc thuộc Nhóm 01 theo lịch sử Git tháng 09–10/2026 và SHA-256, không sa đà tranh cãi. |
 | **Chọn bản Paper IEEE chính** | `CONFIRMED_PAPER_DEEP_PAD_DG56_AS_BASE` | Đã chốt dùng `Paper_Deep_PAD_DG56.docx` làm nền biên tập (giữ 7 tinh chỉnh DG56 có chỉnh mục IV.A, xóa bôi vàng `#FFF3C4`, lọc nhật ký AI, bổ sung Nhánh B & Nhánh C Ep 100/Ep 200). |
@@ -164,8 +184,8 @@ Nguồn: [EXPERIMENT_REGISTRY.csv](file:///c:/Users/LAPTOP%20T&T/VIOLETTA/Docume
 
 | Đợt | Trọng tâm góp ý / câu hỏi hội đồng | Bằng chứng & Hướng trả lời chuẩn hóa | Trạng thái |
 |---|---|---|---|
-| **Lần 1 (`19/10/2026`)** | 1. Tái lập CDCN gốc so với paper (`1,0%` OULU P1 vs kết quả nhóm).<br>2. Định nghĩa `APCER`, tách biệt Dev/Test, độ tin cậy 1 seed `E3`. | - Phân tách rõ Nhánh A (CASIA/3DDFA V2), Nhánh B (OULU P1/3DDFA V2), Nhánh C (OULU P1/PRNet+MTCNN Ep 100 Test = `6,67%` pooled / `7,29%` max).<br>- Giải trình minh bạch `sum/sum` trong code gốc vs `mean` trong paper.<br>- Đóng góp tái lập 3 seed `43–45` & Bootstrap 20.000 lượt trên 30 chủ thể. | Tách thành **01 bản Giải trình độc lập `19/10`** |
-| **Lần 2 (`29/10/2026`)** | 1. Đồng bộ ngân sách huấn luyện (`budget`) & `weight_decay` giữa `E1` và `E3`.<br>2. Giải trình `DG61`: *"Paper.docx trong thư mục CV ST4 Nhóm 10 (DG61) là bản sao của bài này"*. | - **Kỹ thuật:** Dẫn trực tiếp **Nhánh B OULU-NPU P1** (`E1_CONTINUE 13,33%` vs `E3_JOINT_BCE 7,08%`, `−6,25` đ%, cùng init `E1_INIT`, cùng `3.000` updates, `lr=1e-4`, `wd=5e-5`).<br>- **`DG61` (3–4 câu điềm tĩnh, khách quan):** Xác nhận bản thảo gốc do Nhóm 01 khởi tạo và phát triển xuyên suốt trong lịch sử Git tháng 09–10/2026 kèm dấu vết mã băm SHA-256 của cấu hình và báo cáo kiểm toán; mọi nội dung chuyên môn và số liệu thực nghiệm trong bài được nhóm trực tiếp triển khai và sẵn sàng giải trình trước hội đồng; không sa đà suy đoán hoặc tranh luận về nhóm khác. | Tách thành **01 bản Giải trình độc lập `29/10`** |
+| **Lần 1 (`19/10/2026`)** | 1. Tái lập CDCN gốc so với paper (`1,0%` OULU P1 vs kết quả nhóm).<br>2. Định nghĩa `APCER`, tách biệt Dev/Test, độ tin cậy 1 seed `E3`.<br>3. Đề xuất CASIA 5-fold CV. | - Phân tách rõ Nhánh A (CASIA/3DDFA V2), Nhánh B (OULU P1/3DDFA V2), Nhánh C (OULU P1/PRNet+MTCNN Ep 100 Test = `6,67%` pooled / `7,29%` max).<br>- Giải trình minh bạch `sum/sum` trong code gốc vs `mean` trong paper.<br>- Đóng góp tái lập 3 seed `43–45` & Bootstrap 20.000 lượt trên 30 chủ thể.<br>- **CASIA 5-fold:** Nhóm giữ trong hướng nghiên cứu tiếp theo; ghi nhận OULU-NPU P1 (Dev `900` video / `180` video Live, gấp 15 lần CASIA Val) **không thay thế** kiểm chứng 5-fold trên CASIA-FASD, nhưng ưu tiên hoàn thiện đánh giá trên bộ dữ liệu có giao thức tách phiên chuẩn và mẫu kiểm định lớn hơn là phù hợp hơn với mục tiêu trọng tâm hiện tại. | Tách thành **01 bản Giải trình độc lập `19/10`** |
+| **Lần 2 (`29/10/2026`)** | 1. Đồng bộ ngân sách huấn luyện (`budget`) & `weight_decay` giữa `E1` và `E3`.<br>2. Thực hiện 5-fold CV trên CASIA-FASD.<br>3. Giải trình `DG61`: *"Paper.docx trong thư mục CV ST4 Nhóm 10 (DG61) là bản sao của bài này"*. | - **Kỹ thuật:** Dẫn trực tiếp **Nhánh B OULU-NPU P1** (`E1_CONTINUE 13,33%` vs `E3_JOINT_BCE 7,08%`, `−6,25` đ%, cùng init `E1_INIT`, cùng `3.000` updates, `lr=1e-4`, `wd=5e-5`).<br>- **CASIA 5-fold:** Nhất quán giữ ở hướng nghiên cứu tiếp theo (OULU-NPU P1 không thay thế 5-fold trên CASIA-FASD, nhưng việc ưu tiên kiểm chứng độ ổn định trên OULU-NPU với tập Dev `900` video / `180` video Live giúp giải quyết mục tiêu trọng tâm hiện tại thiết thực hơn).<br>- **`DG61` (3–4 câu điềm tĩnh, khách quan):** Xác nhận bản thảo gốc do Nhóm 01 khởi tạo và phát triển xuyên suốt trong lịch sử Git tháng 09–10/2026 kèm dấu vết mã băm SHA-256 của cấu hình và báo cáo kiểm toán; mọi nội dung chuyên môn và số liệu thực nghiệm trong bài được nhóm trực tiếp triển khai và sẵn sàng giải trình trước hội đồng; không sa đà suy đoán hoặc tranh luận về nhóm khác. | Tách thành **01 bản Giải trình độc lập `29/10`** |
 
 ---
 
