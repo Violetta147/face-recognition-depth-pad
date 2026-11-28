@@ -130,3 +130,13 @@ Một lệnh gỡ nguồn cũ từng bị bộ kiểm duyệt chặn với `bloc
 Codex đã chuyển sang sao chép/kiểm hash và người dùng tự xử lý phần nguồn.
 Tôn trọng hạn chế công cụ, báo rõ nếu bị chặn; không đổi công cụ để lách.
 Trong mọi trường hợp bảo toàn dữ liệu, không sửa hash để làm kiểm tra xanh.
+
+## Skill đã cài cho Antigravity
+
+Đã chép 146 skill đang bật từ nguồn Codex sang
+`C:\Users\LAPTOP T&T\.gemini\config\skills`, loại 119 skill bị disable.
+Đã kiểm hash 1.192 tệp; không sửa config, plugin, MCP hoặc hooks. Đây là cài
+nội dung skill, chưa chứng minh mọi công cụ/dependency của chúng chạy được
+trên Antigravity. Bảy skill có tham chiếu công cụ host cần kiểm khi sử dụng: 
+jobs, computer-use, google-docs, google-slides, documents, template-creator, Spreadsheets.
+Chi tiết và bản sao trước cập nhật ở `D:\DeepFace-PAD-Quarantine\skills-antigravity-20261129`.
