@@ -267,6 +267,38 @@ def test_cross_dataset_c2o_matches_locked_metrics() -> None:
             )
 
 
+def test_oulu_branch_b_multiseed_matches_locked_metrics() -> None:
+    import hashlib
+
+    ssot = json.loads(SSOT_JSON_PATH.read_text(encoding="utf-8"))
+    raw = _load_json("outputs/oulu_pair_multiseed_20261129/multiseed_summary.json")
+
+    ms = ssot["branches"]["branch_b_oulu_3ddfa"]["multiseed_43_45"]
+    assert ms["status"] == "DONE / LOCKED"
+    assert ms["matched_budget_updates"] == 3000
+    assert ms["matched_wd"] == pytest.approx(5e-5, rel=1e-12, abs=1e-12)
+
+    base_dir = REPO_ROOT / "outputs" / "oulu_pair_multiseed_20261129"
+    for seed_key in ("seed43", "seed44", "seed45"):
+        for branch in ("E1_CONTINUE", "E3_JOINT_BCE"):
+            actual = ms["runs"][seed_key]["branches"][branch]
+            expected = raw["runs"][seed_key]["branches"][branch]
+            for metric in ("apcer", "bpcer", "acer", "acer_pooled", "eer", "auc", "threshold"):
+                assert actual["test"][metric] == pytest.approx(expected["test"][metric], rel=1e-12, abs=1e-12)
+            if seed_key in ("seed44", "seed45"):
+                csv_bytes = (base_dir / actual["test_scores_csv"]).read_bytes()
+                assert hashlib.sha256(csv_bytes).hexdigest() == actual["test_scores_csv_sha256"]
+
+    for branch in ("E1_CONTINUE", "E3_JOINT_BCE"):
+        for metric in ("apcer", "bpcer", "acer", "acer_pooled", "eer", "auc"):
+            assert ms["summary"][branch][metric]["mean"] == pytest.approx(
+                raw["summary"][branch][metric]["mean"], rel=1e-12, abs=1e-12
+            )
+            assert ms["summary"][branch][metric]["sample_sd_ddof1"] == pytest.approx(
+                raw["summary"][branch][metric]["sample_sd_ddof1"], rel=1e-12, abs=1e-12
+            )
+
+
 def test_markdown_audit_invariants() -> None:
     md = SSOT_MD_PATH.read_text(encoding="utf-8")
     for token in (
@@ -283,8 +315,13 @@ def test_markdown_audit_invariants() -> None:
         "c2o-1795897765479548222",
         "0,6787",
         "0,6730",
+        "13,06",
+        "10,42",
+        "−2,64",
+        "seed44-1795897684814563755",
+        "seed45-1795900468748215302",
     ):
         assert token in md, f"Missing required token in SOURCE_OF_TRUTH.md: {token}"
 
-    for forbidden in ("facenet-pytorch", "Drive FUSE", "PENDING_COLAB_RUN", "RUNNING_COLAB_NB2"):
+    for forbidden in ("facenet-pytorch", "Drive FUSE", "PENDING_COLAB_RUN", "RUNNING_COLAB_NB2", "RUNNING_COLAB_NB4"):
         assert forbidden not in md, f"Forbidden outdated phrase found in SOURCE_OF_TRUTH.md: {forbidden}"

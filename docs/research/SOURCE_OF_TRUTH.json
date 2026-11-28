@@ -518,6 +518,328 @@
         "matched_lr": 0.0001,
         "matched_wd": 5e-05,
         "single_seed": 43
+      },
+      "multiseed_43_45": {
+        "status": "DONE / LOCKED",
+        "protocol": "OULU-NPU Protocol 1 / 3DDFA V2 (YuNet + eyes, 8 frames/video, score >= threshold, APCER_max)",
+        "matched_budget_updates": 3000,
+        "matched_lr": 0.0001,
+        "matched_wd": 5e-05,
+        "hardware_note": "Seeds 43 & 45 trained on A100 BF16; seed 44 trained on L4 BF16 (same native BF16 precision, batch=16, 3000 updates, lr=1e-4, wd=5e-5).",
+        "runs": {
+          "seed43": {
+            "folder": "seed43-1794667766717400448",
+            "gpu": "NVIDIA A100-SXM4-80GB BF16",
+            "pair_dev_lock_sha256": "85f5624c445429b71156317498473633c2eb4d266ac29e6a684e07dd6f6e5b8d",
+            "branches": {
+              "E1_CONTINUE": {
+                "dev": {
+                  "threshold": 0.09988016448915005,
+                  "apcer": 0.013888888888888888,
+                  "bpcer": 0.011111111111111112,
+                  "acer": 0.0125,
+                  "auc": 0.9976697530864198
+                },
+                "test": {
+                  "threshold": 0.09988016448915005,
+                  "apcer": 0.025,
+                  "bpcer": 0.24166666666666667,
+                  "acer": 0.13333333333333333,
+                  "apcer_print": 0.025,
+                  "apcer_replay": 0.016666666666666666,
+                  "apcer_pooled": 0.020833333333333332,
+                  "eer": 0.1,
+                  "auc": 0.9651215277777778,
+                  "counts": {
+                    "live": 120,
+                    "print": 240,
+                    "replay": 240,
+                    "live_rejected": 29,
+                    "print_accepted": 6,
+                    "replay_accepted": 4
+                  },
+                  "acer_pooled": 0.13125
+                },
+                "test_metrics_json_sha256": "16a44c328ccf732a045b5231b0c92d3a928f4744cdffa86b1bbbb02db853a5a7",
+                "test_scores_csv_sha256": "851f72965834643d1b8fb97b74f6c8ab192f2dd1e3df79eee9a61a3e873e254d"
+              },
+              "E3_JOINT_BCE": {
+                "dev": {
+                  "threshold": 0.16262908512726426,
+                  "apcer": 0.011111111111111112,
+                  "bpcer": 0.011111111111111112,
+                  "acer": 0.011111111111111112,
+                  "auc": 0.9997685185185186
+                },
+                "test": {
+                  "threshold": 0.16262908512726426,
+                  "apcer": 0.03333333333333333,
+                  "bpcer": 0.10833333333333334,
+                  "acer": 0.07083333333333333,
+                  "apcer_print": 0.020833333333333332,
+                  "apcer_replay": 0.03333333333333333,
+                  "apcer_pooled": 0.027083333333333334,
+                  "eer": 0.06666666666666667,
+                  "auc": 0.9852083333333334,
+                  "counts": {
+                    "live": 120,
+                    "print": 240,
+                    "replay": 240,
+                    "live_rejected": 13,
+                    "print_accepted": 5,
+                    "replay_accepted": 8
+                  },
+                  "acer_pooled": 0.06770833333333334
+                },
+                "test_metrics_json_sha256": "e43014c757dd5e4f419485620eee1ed0a8c2cf47964699a2eb63476603ef9868",
+                "test_scores_csv_sha256": "61fadb57db9939c9ac372a99df1cd2e1fb4af8af61816680a114500e68e0e757"
+              }
+            }
+          },
+          "seed44": {
+            "folder": "seed44-1795897684814563755",
+            "gpu": "NVIDIA L4 22.0GiB BF16",
+            "pair_dev_lock_sha256": "59f8dfccfa04d242bf3e7cf0519a476e4ff942ff3fc4cd2629cf1630570d4daa",
+            "branches": {
+              "E1_CONTINUE": {
+                "dev": {
+                  "threshold": 0.04401521710678935,
+                  "apcer": 0.013888888888888888,
+                  "bpcer": 0.011111111111111112,
+                  "acer": 0.0125,
+                  "auc": 0.9987345679012346
+                },
+                "test": {
+                  "threshold": 0.04401521710678935,
+                  "apcer": 0.07083333333333333,
+                  "bpcer": 0.15833333333333333,
+                  "acer": 0.11458333333333333,
+                  "apcer_print": 0.0625,
+                  "apcer_replay": 0.07083333333333333,
+                  "apcer_pooled": 0.06666666666666667,
+                  "eer": 0.10104166666666667,
+                  "auc": 0.9534027777777778,
+                  "counts": {
+                    "live": 120,
+                    "print": 240,
+                    "replay": 240,
+                    "live_rejected": 19,
+                    "print_accepted": 15,
+                    "replay_accepted": 17
+                  },
+                  "acer_pooled": 0.11249999999999999
+                },
+                "test_metrics_json_sha256": "0b2d030f96fc0c795cdacd96b1715fa90754bc194ee711ef6d1d27c5ded5ab1c",
+                "test_scores_csv": "seed44/E1_CONTINUE/test_scores.csv",
+                "test_scores_csv_sha256": "e81da9012827c6d4dda3636b78fdaa0a9a554e77547c33a3fce55a24924d380e"
+              },
+              "E3_JOINT_BCE": {
+                "dev": {
+                  "threshold": 0.488220389932394,
+                  "apcer": 0.011111111111111112,
+                  "bpcer": 0.011111111111111112,
+                  "acer": 0.011111111111111112,
+                  "auc": 0.9992052469135803
+                },
+                "test": {
+                  "threshold": 0.488220389932394,
+                  "apcer": 0.020833333333333332,
+                  "bpcer": 0.26666666666666666,
+                  "acer": 0.14375,
+                  "apcer_print": 0.008333333333333333,
+                  "apcer_replay": 0.020833333333333332,
+                  "apcer_pooled": 0.014583333333333334,
+                  "eer": 0.10833333333333334,
+                  "auc": 0.9613888888888888,
+                  "counts": {
+                    "live": 120,
+                    "print": 240,
+                    "replay": 240,
+                    "live_rejected": 32,
+                    "print_accepted": 2,
+                    "replay_accepted": 5
+                  },
+                  "acer_pooled": 0.140625
+                },
+                "test_metrics_json_sha256": "49fa9773156b41720f37863813461cd68da9920f28cdd3aefb4e04e2ff24bfc2",
+                "test_scores_csv": "seed44/E3_JOINT_BCE/test_scores.csv",
+                "test_scores_csv_sha256": "556b593b155e834d9f5b661120a467efbe8c7f6cad597808ab429576c72333be"
+              }
+            }
+          },
+          "seed45": {
+            "folder": "seed45-1795900468748215302",
+            "gpu": "NVIDIA A100-SXM4-80GB BF16",
+            "pair_dev_lock_sha256": "440f42733ab87552fa8862b35712b74f8c8b836b5107b3a87042ea19ea88ecc2",
+            "branches": {
+              "E1_CONTINUE": {
+                "dev": {
+                  "threshold": 0.11531935911625624,
+                  "apcer": 0.016666666666666666,
+                  "bpcer": 0.011111111111111112,
+                  "acer": 0.013888888888888888,
+                  "auc": 0.9973302469135803
+                },
+                "test": {
+                  "threshold": 0.11531935911625624,
+                  "apcer": 0.0375,
+                  "bpcer": 0.25,
+                  "acer": 0.14375,
+                  "apcer_print": 0.0375,
+                  "apcer_replay": 0.029166666666666667,
+                  "apcer_pooled": 0.03333333333333333,
+                  "eer": 0.09166666666666666,
+                  "auc": 0.9632465277777778,
+                  "counts": {
+                    "live": 120,
+                    "print": 240,
+                    "replay": 240,
+                    "live_rejected": 30,
+                    "print_accepted": 9,
+                    "replay_accepted": 7
+                  },
+                  "acer_pooled": 0.14166666666666666
+                },
+                "test_metrics_json_sha256": "03b8f3feadf09cb12fea329fb5b7ac12480f9c769f38a4b5ce4608ed2db0dcff",
+                "test_scores_csv": "seed45/E1_CONTINUE/test_scores.csv",
+                "test_scores_csv_sha256": "ccf69fcf885af3550a35f33c48cd221adedad7214fbd94329821391054e08412"
+              },
+              "E3_JOINT_BCE": {
+                "dev": {
+                  "threshold": 0.9004990458488464,
+                  "apcer": 0.013888888888888888,
+                  "bpcer": 0.011111111111111112,
+                  "acer": 0.0125,
+                  "auc": 0.9994367283950617
+                },
+                "test": {
+                  "threshold": 0.9004990458488464,
+                  "apcer": 0.05416666666666667,
+                  "bpcer": 0.14166666666666666,
+                  "acer": 0.09791666666666667,
+                  "apcer_print": 0.008333333333333333,
+                  "apcer_replay": 0.05416666666666667,
+                  "apcer_pooled": 0.03125,
+                  "eer": 0.07604166666666667,
+                  "auc": 0.9795659722222222,
+                  "counts": {
+                    "live": 120,
+                    "print": 240,
+                    "replay": 240,
+                    "live_rejected": 17,
+                    "print_accepted": 2,
+                    "replay_accepted": 13
+                  },
+                  "acer_pooled": 0.08645833333333333
+                },
+                "test_metrics_json_sha256": "e4cf53faa584a75a540fdc97b1ce4da93ffa05aefce757482c036a84ac132c38",
+                "test_scores_csv": "seed45/E3_JOINT_BCE/test_scores.csv",
+                "test_scores_csv_sha256": "92262c17db89ef1ada7e86f1d289e0ef0727fbe213212bc72f79a6b2964b4b7e"
+              }
+            }
+          }
+        },
+        "summary": {
+          "E1_CONTINUE": {
+            "apcer": {
+              "mean": 0.044444444444444446,
+              "sample_sd_ddof1": 0.023692669596155527
+            },
+            "bpcer": {
+              "mean": 0.21666666666666667,
+              "sample_sd_ddof1": 0.05068968775248517
+            },
+            "acer": {
+              "mean": 0.13055555555555556,
+              "sample_sd_ddof1": 0.014780414342911639
+            },
+            "acer_pooled": {
+              "mean": 0.1284722222222222,
+              "sample_sd_ddof1": 0.014780414342911646
+            },
+            "eer": {
+              "mean": 0.09756944444444444,
+              "sample_sd_ddof1": 0.0051384196482460965
+            },
+            "auc": {
+              "mean": 0.9605902777777778,
+              "sample_sd_ddof1": 0.006294761587026137
+            }
+          },
+          "E3_JOINT_BCE": {
+            "apcer": {
+              "mean": 0.036111111111111115,
+              "sample_sd_ddof1": 0.016839382851364087
+            },
+            "bpcer": {
+              "mean": 0.1722222222222222,
+              "sample_sd_ddof1": 0.08347210667398178
+            },
+            "acer": {
+              "mean": 0.10416666666666667,
+              "sample_sd_ddof1": 0.03685792919365444
+            },
+            "acer_pooled": {
+              "mean": 0.09826388888888889,
+              "sample_sd_ddof1": 0.0378647385561544
+            },
+            "eer": {
+              "mean": 0.08368055555555555,
+              "sample_sd_ddof1": 0.021858459354912697
+            },
+            "auc": {
+              "mean": 0.9753877314814815,
+              "sample_sd_ddof1": 0.01244727902700762
+            }
+          }
+        },
+        "paired_delta_e3_minus_e1": {
+          "acer": {
+            "by_seed": {
+              "43": -0.0625,
+              "44": 0.02916666666666666,
+              "45": -0.04583333333333332
+            },
+            "mean": -0.02638888888888889,
+            "sample_sd_ddof1": 0.04882887730901929
+          },
+          "acer_pooled": {
+            "by_seed": {
+              "43": -0.06354166666666666,
+              "44": 0.02812500000000001,
+              "45": -0.05520833333333333
+            },
+            "mean": -0.030208333333333327,
+            "sample_sd_ddof1": 0.05068968775248517
+          },
+          "apcer": {
+            "by_seed": {
+              "43": 0.008333333333333331,
+              "44": -0.05,
+              "45": 0.01666666666666667
+            },
+            "mean": -0.008333333333333333,
+            "sample_sd_ddof1": 0.03632415786283895
+          },
+          "bpcer": {
+            "by_seed": {
+              "43": -0.13333333333333333,
+              "44": 0.10833333333333334,
+              "45": -0.10833333333333334
+            },
+            "mean": -0.044444444444444446,
+            "sample_sd_ddof1": 0.1328985968211743
+          },
+          "auc": {
+            "by_seed": {
+              "43": 0.02008680555555553,
+              "44": 0.007986111111111027,
+              "45": 0.016319444444444442
+            },
+            "mean": 0.014797453703703667,
+            "sample_sd_ddof1": 0.006192256726802274
+          }
+        }
       }
     },
     "branch_c_oulu_prnet": {
@@ -648,7 +970,8 @@
     "oulu_prnet_ep100_audit_json": "outputs/oulu_prnet_p1_20261122/audit/audit.json",
     "oulu_prnet_ep200_metrics_json": "outputs/oulu_prnet_p1_ep200_20261129/test_metrics.json",
     "experiment_registry_csv": "docs/research/EXPERIMENT_REGISTRY.csv",
-    "cross_dataset_c2o_metrics_json": "outputs/cross_dataset_c2o_20261129/c2o_metrics.json"
+    "cross_dataset_c2o_metrics_json": "outputs/cross_dataset_c2o_20261129/c2o_metrics.json",
+    "oulu_pair_multiseed_summary": "outputs/oulu_pair_multiseed_20261129/multiseed_summary.json"
   },
   "cross_dataset_c2o": {
     "status": "DONE / LOCKED",

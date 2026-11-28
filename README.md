@@ -16,8 +16,11 @@ Các kết quả dưới đây được đối chiếu trực tiếp với kho s
 - **Đa seed 43–45 (Round 6) & Bootstrap 20.000 lượt theo 30 chủ thể:** `E1` `4,32 ± 2,16%` so với `E3` `3,70 ± 0,64%` (`Δ = E3 − E1 = −0,62 ± 2,69` điểm %, `E3` thắng `2/3` seed và đảo dấu ở seed 44; tồn tại khác biệt ngân sách `30` vs `30+16` epoch và `weight_decay` `5e-5` vs `1e-4`).
 
 ### Nhánh B — OULU-NPU Protocol 1 / 3DDFA V2 (600 video Test, `APCER_max`, `score >= threshold`)
-- **Đối chứng cân bằng (`seed 43`, cùng khởi tạo `E1_INIT`, `3.000` bước cập nhật, `lr=1e-4`, `wd=5e-5`):** `MobileNetV3-Small` `ACER_max = 16,25%` (`AUC = 0,9790`); `E1_CONTINUE` `13,33%` (`AUC = 0,9651`); `E3_JOINT_BCE` **`7,08%`** (`AUC = 0,9852`, giảm `−6,25` điểm %).
-- Các lượt lặp bổ sung cho `seed 44` và `seed 45` được thiết lập trong [Face_PAD_OULU_NPU_E1_E3_Pair_MultiSeed_L4.ipynb](notebooks/Face_PAD_OULU_NPU_E1_E3_Pair_MultiSeed_L4.ipynb).
+- **Đối chứng cân bằng 3 seed `43–45` (cùng khởi tạo `E1_INIT`, `3.000` bước cập nhật, `lr=1e-4`, `wd=5e-5`; seed 43 & 45 trên A100 BF16, seed 44 trên L4 BF16):**
+  - `MobileNetV3-Small` (seed 43): `ACER_max = 16,25%` (`AUC = 0,9790`).
+  - `E1_CONTINUE`: **`13,06 ± 1,48%`** (`13,33%`, `11,46%`, `14,38%`), `AUC = 0,9606 ± 0,0063`.
+  - `E3_JOINT_BCE`: **`10,42 ± 3,69%`** (`7,08%`, `14,38%`, `9,79%`), `AUC = 0,9754 ± 0,0124`.
+  - Chênh lệch ghép cặp `Δ ACER_max (E3 − E1) = −2,64 ± 4,88` điểm % (`E3` thắng `2/3` seed; `AUC` tăng trên cả `3/3` seed; đảo dấu ở seed 44 do ngưỡng khóa Dev làm tăng `BPCER` dù `APCER_max` và `AUC` đều cải thiện). Khả năng chạy lặp lại được đóng gói trong [Face_PAD_OULU_NPU_E1_E3_Pair_MultiSeed_L4.ipynb](notebooks/Face_PAD_OULU_NPU_E1_E3_Pair_MultiSeed_L4.ipynb).
 
 ### Nhánh C — OULU-NPU Protocol 1 / PRNet + MTCNN (600 video Test, `APCER_pooled`, `score > threshold`)
 - **Tái lập sát mã nguồn công khai CDCN (CVPR 2020, `sum(predicted_depth) / sum(PRNet_map)`, `seed 43`, FP32):**
