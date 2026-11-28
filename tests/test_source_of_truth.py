@@ -45,6 +45,7 @@ def test_source_of_truth_schema_and_files_exist() -> None:
         "audit_corrections",
         "cost_a100",
         "bootstrap_20k",
+        "cross_dataset_c2o",
         "branches",
         "ep200_lock",
         "provenance",
@@ -232,6 +233,40 @@ def test_oulu_prnet_ep200_matches_locked_metrics() -> None:
         assert ep200["test_oulu_max_audit"][key] == pytest.approx(val, rel=1e-12, abs=1e-12)
 
 
+def test_cross_dataset_c2o_matches_locked_metrics() -> None:
+    import hashlib
+
+    ssot = json.loads(SSOT_JSON_PATH.read_text(encoding="utf-8"))
+    raw = _load_json("outputs/cross_dataset_c2o_20261129/c2o_metrics.json")
+
+    c2o = ssot["cross_dataset_c2o"]
+    assert c2o["status"] == "DONE / LOCKED"
+    assert c2o["run_id"] == "c2o-1795897765479548222"
+    assert c2o["test_manifest_sha256"] == raw["test_manifest_sha256"]
+    assert set(c2o["models"].keys()) == {"E1_43", "E1_44", "E1_45", "E3_43", "E3_44", "E3_45", "E4_42"}
+
+    base_dir = REPO_ROOT / "outputs" / "cross_dataset_c2o_20261129"
+    for key, expected in raw["models"].items():
+        actual = c2o["models"][key]
+        assert actual["checkpoint_sha256"] == expected["checkpoint_sha256"]
+        assert actual["test_scores_sha256"] == expected["test_scores_sha256"]
+        csv_bytes = (base_dir / actual["test_scores_csv"]).read_bytes()
+        assert hashlib.sha256(csv_bytes).hexdigest() == actual["test_scores_sha256"]
+        for metric in ("threshold", "apcer", "bpcer", "acer", "eer", "auc", "acer_pooled"):
+            assert actual["source_threshold_metrics"][metric] == pytest.approx(
+                expected["source_threshold_metrics"][metric], rel=1e-12, abs=1e-12
+            )
+
+    for model in ("E1", "E3"):
+        for metric in ("auc", "eer", "acer", "acer_pooled", "apcer", "bpcer"):
+            assert c2o["three_seed_e1_vs_e3"]["summary"][model][metric]["mean"] == pytest.approx(
+                raw["three_seed_e1_vs_e3"]["summary"][model][metric]["mean"], rel=1e-12, abs=1e-12
+            )
+            assert c2o["three_seed_e1_vs_e3"]["summary"][model][metric]["sample_sd_ddof1"] == pytest.approx(
+                raw["three_seed_e1_vs_e3"]["summary"][model][metric]["sample_sd_ddof1"], rel=1e-12, abs=1e-12
+            )
+
+
 def test_markdown_audit_invariants() -> None:
     md = SSOT_MD_PATH.read_text(encoding="utf-8")
     for token in (
@@ -244,8 +279,12 @@ def test_markdown_audit_invariants() -> None:
         "E1-Lite",
         "DG61",
         "attempt-1795853596942624587",
+        "DONE / LOCKED",
+        "c2o-1795897765479548222",
+        "0,6787",
+        "0,6730",
     ):
         assert token in md, f"Missing required token in SOURCE_OF_TRUTH.md: {token}"
 
-    for forbidden in ("facenet-pytorch", "Drive FUSE", "PENDING_COLAB_RUN"):
+    for forbidden in ("facenet-pytorch", "Drive FUSE", "PENDING_COLAB_RUN", "RUNNING_COLAB_NB2"):
         assert forbidden not in md, f"Forbidden outdated phrase found in SOURCE_OF_TRUTH.md: {forbidden}"
