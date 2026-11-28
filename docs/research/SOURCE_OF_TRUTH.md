@@ -1,0 +1,205 @@
+# Source of Truth — Kho Lưu Trữ Dữ Liệu Thực Nghiệm & Kết Quả Chuẩn Hóa (DeepFace-PAD)
+
+## 1. Metadata Khóa Số Liệu
+
+- **Phiên bản:** `1.0.0` (Cập nhật ngày `29/11/2026`).
+- **Mục tiêu bảo vệ:** Chủ nhật `29/11/2026`, **Tiết 6, Phòng F310** (Nhóm 01).
+- **Thư mục Drive nộp bài:** `https://drive.google.com/drive/u/0/folders/1WpSuTzrI8aROE5OMfIrGIrD_HIi54I8L`
+- **Bản song song máy đọc:** [SOURCE_OF_TRUTH.json](file:///c:/Users/LAPTOP%20T&T/VIOLETTA/Documents/DeepFace-PAD/docs/research/SOURCE_OF_TRUTH.json)
+- **Kiểm thử tự động hóa:** [test_source_of_truth.py](file:///c:/Users/LAPTOP%20T&T/VIOLETTA/Documents/DeepFace-PAD/tests/test_source_of_truth.py)
+
+> [!IMPORTANT]
+> Đây là **nguồn sự thật duy nhất (Single Source of Truth)** đã đối chiếu 1-1 với 5 tệp JSON khóa chứng cứ trong repo và kịch bản khóa Test Epoch 200. Mọi bảng biểu trong Báo cáo cuối kỳ DUT, Paper IEEE, 02 bản Giải trình `19/10` & `29/10` và Slide bảo vệ bắt buộc phải khớp với tài liệu này.
+
+---
+
+## 2. Câu Hỏi Nghiên Cứu Cốt Lõi & Các Quyết Định Đã Khóa Cứng
+
+### 2.1. Câu hỏi nghiên cứu cốt lõi (RQ)
+Liệu một classification head nhẹ (`DepthHead`: **+1.265 tham số** = **+0,0563%** so với `OfficialCDCN` gốc `2.245.016` tham số; độ trễ forward A100 FP32 `batch=1` tăng p50 **+0,0471 ms** = **+0,7961%**) học trực tiếp trên bản đồ độ sâu `32×32` do CDCN dự đoán có giúp giảm **ACER** so với cách chấm điểm bằng trung bình bản đồ độ sâu (mean-depth / PRNet-ratio) mà không làm tăng đáng kể chi phí suy luận hay không?
+
+### 2.2. Các quyết định đã khóa cứng (Không mở lại tranh luận)
+
+| Hạng mục | Trạng thái khóa | Quy tắc áp dụng cho bộ hồ sơ 29/11 |
+|---|---|---|
+| **`E1-Lite`** (`CASIA_E1_CDCN_seed42_20260921T024300Z`, `ACER 14,07%`) | `DROP_FROM_MAIN_TABLES_AND_RETIRE` | Loại khỏi mọi bảng so sánh chính; chỉ ghi chú lịch sử nếu cần giải trình. |
+| **Webcam CPU Probe** (`i5-7200U`, `0,265` PAD FPS trên `live-03`) | `DROP_FROM_DEFENSE_DEMO_KEEP_AS_LIMITATION` | Không chạy demo trực tiếp khi bảo vệ; giữ làm bằng chứng hạn chế suy luận CPU; tuyệt đối không tính ACER từ 5 clip tự quay. |
+| **Thiết kế lại `MS01/MS02`** | `STOP` | Không thiết kế lại pipeline hay áp quy tắc hồi tố lên dữ liệu lịch sử; không tự mở training mới. |
+| **Gộp 3 nhánh thực nghiệm** | `PROHIBITED` | Tuyệt đối không gộp Branch A, B, C vào cùng 1 bảng xếp hạng (khác dataset, crop/sampling, scorer, phép so sánh ngưỡng `>=` vs `>`, và công thức APCER). |
+| **Xử lý `DG61` (Review 2 `29/10`)** | `BRIEF_FACTUAL_3_TO_4_SENTENCES_GIT_PROVENANCE_SEP_OCT_2026_AND_SHA256` | Viết đúng 1 mục ngắn gọn, điềm tĩnh (3–4 câu) xác nhận nguồn gốc thuộc Nhóm 01 theo lịch sử Git tháng 09–10/2026 và SHA-256, không sa đà tranh cãi. |
+| **Chọn bản Paper IEEE chính** | `PENDING_USER_CONFIRMATION` | Đối chiếu provenance và trình phương án để người dùng chốt; không tự gắn nhãn một tệp là "bản người dùng đã chọn" khi chưa có xác nhận. |
+| **Tổ chức repo tinh gọn** | `LEAN_3_LAYER_ADAPT_EXISTING_NO_DUPLICATE_TEMPLATES` | Áp dụng nguyên tắc 3 lớp tối giản từ thực tiễn dự án: tận dụng tệp sẵn có, không tạo tệp trùng lặp. |
+
+---
+
+## 3. So Sánh 3 Nhánh Thực Nghiệm & Chênh Lệch Giao Thức
+
+| Thuộc tính | Nhánh A (`branch_a_casia_3ddfa`) | Nhánh B (`branch_b_oulu_3ddfa`) | Nhánh C (`branch_c_oulu_prnet`) |
+|---|---|---|---|
+| **Dataset & Protocol** | CASIA-FASD (Kaggle 600v): 16 Train (192v) / 4 Val (48v: `s04,s09,s14,s19`) / 30 Test (360v: 90 live, 270 attack) | OULU-NPU Protocol 1 (intra-dataset cross-session, **không phải** cross-dataset): Train 1.200v (20 subj, S1–2) / Dev 900v (15 subj, S1–2) / Test 600v (20 subj, S3: 120 live, 240 print, 240 replay) | OULU-NPU Protocol 1 (cùng chia tập Train/Dev/Test với Nhánh B) |
+| **Face Detector & Crop** | `3DDFA V2` pipeline | `YuNet` + official eyes fallback (`8` khung hình cố định/video) | **`mtcnn` (TensorFlow)** lấy largest bbox `.dat` *(đính chính chuẩn xác so với nháp kiểm toán cũ)* + crop `1,3×` |
+| **Depth Target** | `3DDFA V2 ONNX` (`3.000` live maps `[0,1]` + `9.000` attack zero-maps) | `3DDFA V2 ONNX` (`3.360` live maps + `13.440` zero-maps; Train+Dev = `16.800`) | `PRNet` + `PRNet-Depth-Generation` JPEG cho toàn bộ khung hình (Train attack target = `0`, live = `[0,1]`) |
+| **Sampling** | `20` frames cách đều/video (Train/Val/Test) | `8` frames cố định/video (Train/Dev/Test) | Train: `1` random/`24`-frame pool (`1.200`v = `28.800`f); Dev/Test: `8` frames cố định |
+| **Scorer E1 (CDCN)** | `mean(predicted_depth)` trên lưới `32×32` | `mean(predicted_depth)` trên lưới `32×32` | `sum(predicted_depth) / sum(cropped_PRNet_map)` theo từng frame *(theo code công khai `Load_OULUNPU_valtest.py`)* |
+| **Quy tắc Live** | `video_score >= threshold` | `video_score >= threshold` | **`video_score > threshold`** *(nghiêm ngặt `>`)* |
+| **APCER chuẩn** | `APCER_pooled` (trên 270 attack) | `APCER_max = max(APCER_print, APCER_replay)` *(có ghi kèm pooled)* | `APCER_pooled` (trên 480 attack) *(có audit kèm `APCER_max`)* |
+
+> [!NOTE]
+> **Minh bạch khác biệt Paper vs Code gốc CDCN (CVPR 2020):** Paper mô tả lấy trung bình bản đồ độ sâu (mean-depth), nhưng mã nguồn công khai của Zitong Yu sử dụng tỉ số `sum(predicted_depth) / sum(PRNet_map)` (hàm đánh giá dùng `np.where()` không nhị phân hóa tổng mẫu). Nhánh C tái lập trung thành quy ước tỉ số đó và khóa rule `>`.
+
+---
+
+## 4. Kiến Trúc Mô Hình & Kiểm Toán Chi Phí Suy Luận A100-40GB
+
+Nguồn: [ROUND_6_COST_RESULTS_2026-10-22.json](file:///c:/Users/LAPTOP%20T&T/VIOLETTA/Documents/DeepFace-PAD/reports/ROUND_6_COST_RESULTS_2026-10-22.json) (`source_commit = d316f72ff2093fb336cc20c7a0e522cbda9363c6`).
+Cấu hình đo: **NVIDIA A100-SXM4-40GB**, `torch.float32`, `batch_size = 1`, tắt TF32, tổng **3.600 lượt đo** (`50 warmup + 200 measured × 6 permutations = 1.200 calls/model` trên 2 Val frame cố định `256×256`).
+
+| Mô hình | Tham số | Checkpoint (bytes) | CUDA p50 (ms) | CUDA p95 (ms) | Host p50 (ms) | Host p95 (ms) |
+|---|---:|---:|---:|---:|---:|---:|
+| **`E1`** (`cdcn_official`, seed 43) | `2.245.016` | `9.020.220` | `5,9167` (`5.916672`) | `5,9412` (`5.941248`) | `5,9438` | `5,9706` |
+| **`E3`** (`cdcn_official_head`, seed 43) | `2.246.281` (**+1.265 / +0,0563%**) | `9.029.106` (**+8.886**) | `5,9638` (**+0,0471 ms / +0,7961%**) | `5,9905` (**+0,0492 ms / +0,8282%**) | `5,9913` (**+0,7995%**) | `6,0206` (**+0,8365%**) |
+| **`E4`** (`cdcn_official_head`, seed 42) | `2.246.281` (**+1.265 / +0,0563%**) | `9.029.042` (**+8.822**) | `5,9617` (**+0,0451 ms / +0,7615%**) | `5,9914` (**+0,0502 ms / +0,8445%**) | `5,9894` (**+0,7667%**) | `6,0219` (**+0,8584%**) |
+
+*Giới hạn phạm vi:* Chỉ đo **thời gian forward pass trên GPU** với tensor `256×256` đã nạp sẵn; không bao gồm dò mặt (face detection), cắt ảnh, hay FPS thực tế của webcam.
+
+---
+
+## 5. Kho Số Liệu Thực Nghiệm Chuẩn Hóa
+
+### 5.1. Nhánh A — CASIA-FASD / 3DDFA V2 (Seed 42, Lượt 5) & Bootstrap 20.000 lượt
+Nguồn: [ROUND_5_TEST_RESULTS_2026-10-16.json](file:///c:/Users/LAPTOP%20T&T/VIOLETTA/Documents/DeepFace-PAD/reports/ROUND_5_TEST_RESULTS_2026-10-16.json) & [KHOANG_BOOTSTRAP.json](file:///c:/Users/LAPTOP%20T&T/VIOLETTA/Documents/DeepFace-PAD/reports/defense_20261115/KHOANG_BOOTSTRAP.json). Tất cả đều đạt Val ACER = `0,00%`.
+
+| Run | Run ID | Ngưỡng (Val) | FA / 270 | FR / 90 | APCER (%) | BPCER (%) | ACER (%) | Boot 95% CI ACER (%) | EER (%) | AUC |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| **`E0`** | `CASIA_E0_BCE_5E_seed42_20260920T082941Z` | `0,990088` | `0` | `10` | `0,0000` | `11,1111` | `5,5556` | `2,22 – 9,44` | `2,4074` | `0,997984` |
+| **`E1`** | `CASIA_E1_CDCN_OFFICIAL_seed42_20260921T114029Z` | `0,191604` | `0` | `5` | `0,0000` | `5,5556` | **`2,7778`** | `0,56 – 5,00` | `2,2222` | `0,994444` |
+| **`E2`** | `CASIA_E2_CDCN_OFFICIAL_HEAD_FROZEN_seed42_20261001T155213Z` | `0,411779` | `0` | `5` | `0,0000` | `5,5556` | **`2,7778`** | `0,56 – 5,00` | `2,2222` | `0,994321` |
+| **`E3`** | `CASIA_E3_CDCN_OFFICIAL_JOINT_BCE_seed42_20261015T203645Z` | `0,849619` | `0` | `9` | `0,0000` | `10,0000` | `5,0000` | `2,22 – 7,78` | `2,2222` | `0,994198` |
+| **`E3b`** | `CASIA_E3B_CDCN_OFFICIAL_STAGED_BCE_seed42_20261015T204943Z` | `0,751813` | `0` | `9` | `0,0000` | `10,0000` | `5,0000` | `2,22 – 8,33` | `3,3333` | `0,992551` |
+| **`E4`** | `CASIA_E4_CDCN_OFFICIAL_STAGED_FOCAL_seed42_20261015T210039Z` | `0,418625` | `0` | `8` | `0,0000` | `8,8889` | `4,4444` | `2,22 – 7,22` | `2,2222` | **`0,996626`** |
+
+- **Kiểm toán ghép cặp & chọn epoch:**
+  - `E1` vs `E2`: có **863 / 64.620** cặp video khác nhau bị đảo thứ tự xếp hạng nghiêm ngặt, dù cùng cho 5 lỗi FR giống hệt nhau trên tập Test.
+  - `E4`: được chọn checkpoint theo cực tiểu `val_bce = 0,0873854` tại joint epoch 6 (global epoch 14) dù huấn luyện bằng Focal Loss (`alpha_live=0,25`, `alpha_atk=0,75`, `gamma=2,0`).
+  - `E1-Lite` (`CASIA_E1_CDCN_seed42_20260921T024300Z`): `APCER = 19,26%`, `BPCER = 8,89%`, `ACER = 14,07%`, `AUC = 0,9564` — **RETIRED / EXCLUDED** khỏi bảng chính.
+
+### 5.2. Nhánh A — Tái lập 3 Seed (43–45, Lượt 6)
+Nguồn: [ROUND_6_RESULTS_2026-10-22.json](file:///c:/Users/LAPTOP%20T&T/VIOLETTA/Documents/DeepFace-PAD/reports/ROUND_6_RESULTS_2026-10-22.json) & [KHOANG_BOOTSTRAP.json](file:///c:/Users/LAPTOP%20T&T/VIOLETTA/Documents/DeepFace-PAD/reports/defense_20261115/KHOANG_BOOTSTRAP.json).
+**Lưu ý confound:** Cặp Lượt 6 có khác biệt ngân sách & weight decay (`E1`: 30 epoch, `wd=5e-5` vs `E3`: 30+16 epoch, `wd=1e-4`).
+
+| Seed | Mô hình | Ngưỡng | FA / 270 | FR / 90 | APCER (%) | BPCER (%) | ACER (%) | Boot 95% CI ACER (%) | AUC |
+|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| **43** | `E1` | `0,265096` | `0` | `12` | `0,0000` | `13,3333` | `6,6667` | `3,89 – 9,44` | `0,993827` |
+| **43** | `E3` | `0,398321` | `0` | `6` | `0,0000` | `6,6667` | **`3,3333`** | `1,11 – 6,11` | `0,997119` |
+| **44** | `E1` | `0,152037` | `1` | `4` | `0,3704` | `4,4444` | **`2,4074`** | `0,56 – 4,81` | `0,995021` |
+| **44** | `E3` | `0,432113` | `0` | `8` | `0,0000` | `8,8889` | `4,4444` | `2,22 – 7,22` | `0,997325` |
+| **45** | `E1` | `0,239873` | `0` | `7` | `0,0000` | `7,7778` | `3,8889` | `1,67 – 6,67` | `0,993128` |
+| **45** | `E3` | `0,389849` | `0` | `6` | `0,0000` | `6,6667` | **`3,3333`** | `1,11 – 6,67` | `0,994362` |
+
+- **Tổng hợp 3 seed (`ddof=1`):** `E1` ACER = **`4,3210 ± 2,1623%`** vs `E3` ACER = **`3,7037 ± 0,6415%`**.
+- **Chênh lệch ghép cặp (`Δ = E3 − E1`):** Trung bình **`−0,6173 ± 2,6857`** điểm %, `E3` thắng **2/3 seed**:
+  - Seed 43: **−3,3333 đ%** (Boot 95%: `[−6,11, −1,11]` đ%; `6` sửa đúng / `0` lỗi mới).
+  - Seed 44: **+2,0370 đ%** (Boot 95%: `[+0,19, +4,26]` đ%; `1` sửa đúng / `4` lỗi mới).
+  - Seed 45: **−0,5556 đ%** (Boot 95%: `[−2,78, +1,11]` đ%; `2` sửa đúng / `1` lỗi mới).
+- **Kết luận trung thực:** Có tín hiệu cải thiện từ `DepthHead` trên độ ổn định giữa các seed, nhưng trên CASIA-FASD chưa đủ bằng chứng để khẳng định vượt trội nhất quán vì biên độ 3 seed còn đổi dấu theo seed và tồn tại confound `budget / wd`.
+
+### 5.3. Nhánh B — OULU-NPU Protocol 1 / 3DDFA V2 (Seed 43, `APCER_max`)
+Nguồn: [EXPERIMENT_REGISTRY.csv](file:///c:/Users/LAPTOP%20T&T/VIOLETTA/Documents/DeepFace-PAD/docs/research/EXPERIMENT_REGISTRY.csv). Tất cả dùng `8` frames cố định/video, `score >= thr`, metric chính `APCER_max = max(print, replay)`.
+
+| Run | Mô hình & Chế độ | Dev ACER_max (%) | Test APCER_max (%) | Test BPCER (%) | Test ACER_max (%) | Test ACER_pooled (%) | Test AUC |
+|---|---|---:|---:|---:|---:|---:|---:|
+| **`E0_MOBILENET`** | `mobilenet_v3_small` (3 ep, bs=128, BF16) | `1,25` | `0,83` *(print `0,42`, replay `0,83`)* | `31,67` (`38/120`) | `16,25` | `16,15` | `0,978958` |
+| **`E1_INIT`** | `OfficialCDCN` từ scratch (5 ep, bs=16, BF16; `best.ckpt` sha256 `abe81fec...`) | `2,92` | `—` *(chỉ khởi tạo)* | `—` | `—` | `—` | `—` |
+| **`E1_CONTINUE`** | Tiếp từ `E1_INIT` (+5 ep = 3.000 steps, `lr=1e-4`, `wd=5e-5`) | `1,25` | `2,50` *(print `2,50`, replay `1,67`)* | `24,17` (`29/120`) | **`13,33`** | `13,125` | `0,965122` |
+| **`E3_JOINT_BCE`** | Tiếp từ `E1_INIT` + `DepthHead` (+5 ep = 3.000 steps, `lr=1e-4`, `wd=5e-5`) | `1,11` | `3,33` *(print `2,08`, replay `3,33`)* | `10,83` (`13/120`) | **`7,08`** | `6,771` | `0,985208` |
+
+- **Đối chứng cân bằng ngân sách & `wd`:** Cùng xuất phát điểm `E1_INIT`, cùng **3.000 bước cập nhật**, cùng `lr=1e-4`, `wd=5e-5`, `E3_JOINT_BCE` giảm **`−6,25` điểm %** `ACER_max` trên Test (`13,33% → 7,08%`, trên **1 seed đơn `43`**), đồng thời giải quyết trực tiếp yêu cầu cân bằng `budget / wd` của Phản biện Lần 2. *(Lưu ý: `E3_JOINT_BCE` thay đổi đồng thời head + BCE loss + scorer; chưa tách `E2` riêng trên OULU-NPU).*
+
+### 5.4. Nhánh C — OULU-NPU Protocol 1 / PRNet + `mtcnn` (Seed 43, FP32, `APCER_pooled`, rule `>`)
+Nguồn: [audit.json](file:///c:/Users/LAPTOP%20T&T/VIOLETTA/Documents/DeepFace-PAD/outputs/oulu_prnet_p1_20261122/audit/audit.json), [EXPERIMENT_REGISTRY.csv](file:///c:/Users/LAPTOP%20T&T/VIOLETTA/Documents/DeepFace-PAD/docs/research/EXPERIMENT_REGISTRY.csv), và [cdcn_prnet_locked_test_ep200.py](file:///c:/Users/LAPTOP%20T&T/VIOLETTA/Documents/DeepFace-PAD/scripts/cdcn_prnet_locked_test_ep200.py).
+
+| Mốc huấn luyện | Phần cứng | Dev APCER_p (%) | Dev BPCER (%) | Dev ACER_p (%) | Dev AUC | Ngưỡng Dev | Test APCER_p (%) | Test BPCER (%) | Test ACER_p (%) | Test AUC |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| **Ep 3** (`scratch`) | A100-80GB | `48,7500` | `49,4444` | `49,0972` | `—` | `0,000114` | `—` | `—` | `—` | `—` |
+| **Ep 50** (`scratch`) | A100-80GB | `10,1389` | `10,5556` | `10,3472` | `—` | `0,000940` | `—` | `—` | `—` | `—` |
+| **Ep 100** (`train-1794973542248985819`) | A100-80GB | `0,9722` (`7/720`) | `1,1111` (`2/180`) | `1,0417` | `0,999475` | `0,000716` | `3,3333` (`16/480`) | `10,0000` (`12/120`) | **`6,6667`** *(audit max: `7,2917%`)* | `0,985260` |
+| **Ep 102** (`L4 smoke`) | L4 24GB | `1,2500` (`9/720`) | `2,2222` (`4/180`) | `1,7361` | `—` | `0,002561` | `—` | `—` | `—` | `—` |
+| **Ep 150** (`L4 cont`) | L4 24GB | `0,5556` (`4/720`) | `1,1111` (`2/180`) | `0,8333` | `0,999846` | `0,002079` | `—` | `—` | `—` | `—` |
+| **Ep 200 Best Dev** (`attempt-1795853596942624587`) | L4 24GB | `0,5556` (`4/720`) | `0,5556` (`1/180`) | **`0,5556`** | `0,999823` | `0,002553` | **`PENDING_COLAB_RUN`** | `PENDING` | `PENDING` | `PENDING` |
+
+- **Ghi nhận Ep 250 / Ep 300 & dừng Ep 303:** Quan sát trong log Colab cho thấy các mốc **Ep 250** và **Ep 300** (recovery epoch 300) đã chạy, không vượt qua mốc Best Dev **Ep 200** (`0,5556%`), và phiên L4 dừng chủ động ở **epoch 303**. Các thư mục riêng của Ep 250/300 chưa có xác minh trên ổ `G:\My Drive` nên chỉ dùng đúng dữ kiện quan sát được từ log, không suy đoán nguyên nhân kỹ thuật ngoài bằng chứng.
+- **Chi tiết Ep 100 Locked Test (600v):** `print1`: `2/120`, `print2`: `9/120` (tổng print `11/240 = 4,5833%`), `replay1`: `3/120`, `replay2`: `2/120` (tổng replay `5/240 = 2,0833%`), `live`: `12/120` (`10,0000%`); Phone ACER_p dao động từ `4,375%` (Phone 2, 5) đến `10,625%` (Phone 3).
+
+### 5.5. Webcam CPU Probe (Lưu hạn chế lịch sử — không đưa vào demo bảo vệ)
+Nguồn: [EXPERIMENT_REGISTRY.csv](file:///c:/Users/LAPTOP%20T&T/VIOLETTA/Documents/DeepFace-PAD/docs/research/EXPERIMENT_REGISTRY.csv) (`round7-webcam-e3-seed43`). Chạy `E3_43` trên CPU `i5-7200U` (2 threads, `640×480`): vòng lặp `16,319 FPS`, suy luận PAD thực tế **`0,265` FPS**, TTD `7,174–10,378 s`; toàn bộ clip live hoàn chỉnh bị từ chối nhầm thành attack. Dữ liệu này dùng **duy nhất** để minh họa độ trễ end-to-end trên CPU laptop văn phòng so với forward GPU A100.
+
+---
+
+## 6. Ma Trận Công Bằng & Nguyên Tắc So Sánh Phần Cứng / GPU
+
+### 6.1. Tuyên bố ĐƯỢC PHÉP vs Tuyên bố CẤM
+
+| Chủ đề | ĐƯỢC PHÉP nói | CẤM viết / nói |
+|---|---|---|
+| **Kết quả CASIA 3-seed** | `E3` đạt ACER `3,70 ± 0,64%` so với `E1` `4,32 ± 2,16%` (`−0,62 ± 2,69` đ%, thắng 2/3 seed; tồn tại confound `budget / wd`). | *"E3 vượt trội nhất quán mọi seed trên CASIA."* |
+| **Kết quả OULU P1 Nhánh B** | Trên 1 seed `43` đối chứng cân bằng 3.000 steps & `wd=5e-5`, `E3_JOINT_BCE` giảm ACER_max từ `13,33%` xuống `7,08%` (`−6,25` đ%). | *"CDCN bị thay hoàn toàn trên OULU-NPU"* hoặc *"đây là transfer cross-dataset CASIA → OULU"*. |
+| **OULU P1 Protocol 1** | **Intra-dataset cross-session** (Train/Dev ở Session 1–2; Test ở Session 3 với 20 chủ thể tách biệt). | *"Cross-dataset benchmark"*. |
+| **Nhánh C Epoch 200** | Trên tập **Dev (900v)**, ACER đạt `0,5556%`; trạng thái Locked Test Ep 200 hiện là `PENDING_COLAB_RUN`. *(Chỉ cập nhật số Test sau khi có `test_metrics.json`)*. | **Tuyệt đối cấm** đem `0,5556%` Dev so sánh với **`1,0%` Test ACER** của CDCN CVPR 2020 hoặc gọi `0,5556%` là kết quả Test. |
+| **Chi phí suy luận** | Forward pass GPU A100 FP32 `batch=1`: `+0,0471 ms` p50 (`+0,7961%`) với `+1.265` tham số (`+0,0563%`). | *"Hệ thống realtime 168 FPS trên máy người dùng"* hoặc *"đạt tốc độ web/webcam 6 ms"*. |
+| **Gộp 3 nhánh** | Trình bày 3 bảng độc lập tương ứng với 3 nhánh A, B, C kèm chú thích khác biệt giao thức. | Gộp `2,78%` CASIA, `7,08%` OULU 3DDFA và `6,67%` OULU PRNet vào chung 1 bảng xếp hạng. |
+| **Ep 250 / Ep 300 L4** | Chỉ nêu sự kiện quan sát được: ep 250/300 & ep 303 dừng ghi nhận trong log, không vượt ep 200, chưa xác minh được thư mục riêng trên `G:\My Drive`. | Tự suy đoán lỗi đồng bộ phần mềm/FUSE khi chưa có log kiểm tra cụ thể. |
+
+### 6.2. Nguyên tắc so sánh phần cứng / GPU (tham khảo tổng hợp nghiên cứu)
+- **Không bắt buộc cùng 1 GPU** cho các phép đo **độ chính xác (`APCER`, `BPCER`, `ACER`, `EER`, `AUC`)** khi chuyển `A100-80GB → L4 24GB` giữa mốc Ep 100 và continuation Ep 101–303, miễn là minh bạch phần cứng/precision (`FP32`) và chỉ so sánh Test khóa trên bộ 600 video chuẩn.
+- **Bắt buộc cùng 1 GPU & runtime** khi so sánh trực tiếp **độ trễ suy luận (`latency`), thông lượng (`FPS`), thời gian huấn luyện, và bộ nhớ VRAM** — nguyên tắc này đã được tuân thủ tuyệt đối trong `ROUND_6_COST_RESULTS_2026-10-22.json` (`1` A100-40GB, tắt TF32, hoán vị 6 thứ tự).
+
+---
+
+## 7. Ma Trận Góp Ý Phản Biện DG56 (Lần 1 `19/10` & Lần 2 `29/10`)
+
+| Đợt | Trọng tâm góp ý / câu hỏi hội đồng | Bằng chứng & Hướng trả lời chuẩn hóa | Trạng thái |
+|---|---|---|---|
+| **Lần 1 (`19/10/2026`)** | 1. Tái lập CDCN gốc so với paper (`1,0%` OULU P1 vs kết quả nhóm).<br>2. Định nghĩa `APCER`, tách biệt Dev/Test, độ tin cậy 1 seed `E3`. | - Phân tách rõ Nhánh A (CASIA/3DDFA V2), Nhánh B (OULU P1/3DDFA V2), Nhánh C (OULU P1/PRNet+MTCNN Ep 100 Test = `6,67%` pooled / `7,29%` max).<br>- Giải trình minh bạch `sum/sum` trong code gốc vs `mean` trong paper.<br>- Đóng góp tái lập 3 seed `43–45` & Bootstrap 20.000 lượt trên 30 chủ thể. | Tách thành **01 bản Giải trình độc lập `19/10`** |
+| **Lần 2 (`29/10/2026`)** | 1. Đồng bộ ngân sách huấn luyện (`budget`) & `weight_decay` giữa `E1` và `E3`.<br>2. Giải trình `DG61`: *"Paper.docx trong thư mục CV ST4 Nhóm 10 (DG61) là bản sao của bài này"*. | - **Kỹ thuật:** Dẫn trực tiếp **Nhánh B OULU-NPU P1** (`E1_CONTINUE 13,33%` vs `E3_JOINT_BCE 7,08%`, `−6,25` đ%, cùng init `E1_INIT`, cùng `3.000` updates, `lr=1e-4`, `wd=5e-5`).<br>- **`DG61` (3–4 câu điềm tĩnh, khách quan):** Xác nhận bản thảo gốc do Nhóm 01 khởi tạo và phát triển xuyên suốt trong lịch sử Git tháng 09–10/2026 kèm dấu vết mã băm SHA-256 của cấu hình và báo cáo kiểm toán; mọi nội dung chuyên môn và số liệu thực nghiệm trong bài được nhóm trực tiếp triển khai và sẵn sàng giải trình trước hội đồng; không sa đà suy đoán hoặc tranh luận về nhóm khác. | Tách thành **01 bản Giải trình độc lập `29/10`** |
+
+---
+
+## 8. Checklist Hồ Sơ Bảo Vệ `29/11/2026`, Cấu Trúc 6 Thư Mục Drive & Nguyên Tắc Repo Tinh Gọn
+
+### 8.1. Checklist sản phẩm nộp & khóa kiểm soát (`AGENTS.md` Rule 6)
+- [ ] **1. Báo cáo cuối kỳ DUT (`Report_Final`):** Đúng template DUT, phần nội dung chính `<= 50` trang (Ch1 `<= 15`, Ch2 `<= 25`, Ch3 `<= 20`), bảng đóng góp 2 thành viên có minh chứng Git/tài liệu, đã xóa sạch bôi vàng `#FFF3C4`, đường dẫn nội bộ Drive/Colab, mã băm SHA-256, run ID nội bộ và câu nhật ký AI (`notes/Quy_tac_chuan_hoa_van_phong_va_loc_nhat_ky_AI.md`).
+- [ ] **2. Paper IEEE & 02 Bản Giải trình độc lập (`Paper & Giải trình`):** 01 Paper IEEE 2 cột *(chờ người dùng xác nhận chọn bản chính)* + 01 Giải trình `19/10` + 01 Giải trình `29/10` (có mục `DG61` 3–4 câu).
+- [ ] **3. Bản in PDF gộp (`In_Bao_ve.pdf`):** Báo cáo cuối kỳ trước + Paper ở cuối, **không bìa gương**. *(Chỉ xuất sau khi người dùng duyệt nội dung).*
+- [ ] **4. Slide bảo vệ DUT (`Slide`):** Giữ bản `Deep-PAD - Nhóm 01 - Bảo vệ.pptx` (template DUT), `Bao_cao_DeepFace_PAD_Khong_HTML.pptx` (tiến độ Lượt 5), và `artifacts/presentations/DeepFace_PAD_Bao_cao_03-10-2026.pptx`; bản xuất lại PPTX phải cập nhật số Ep 200 Test sau khi người dùng duyệt nội dung.
+- [ ] **5. `Paper Tham khảo`**, **`Source Code`**, **`Dataset & Hướng dẫn`**: Kiểm đủ 6 thư mục trên Drive Nhóm 01.
+
+### 8.2. Nguyên tắc tổ chức repository tinh gọn (tham khảo quy chuẩn 3 lớp)
+Tham khảo mô hình tối giản 3 lớp cho dự án nghiên cứu đang hoàn thiện — **tận dụng cấu trúc sẵn có, không tạo tệp mẫu trùng lặp**:
+1. **Lớp Điều phối (`Root`):** `AGENTS.md` (quy tắc agent) + `README.md` (tóm tắt ngắn gọn, điều hướng).
+2. **Lớp Sự thật chuẩn hóa (`docs/research/`):** Chỉ giữ **`SOURCE_OF_TRUTH.md` + `SOURCE_OF_TRUTH.json`** làm đầu mối số liệu & kết luận chuẩn duy nhất (kèm `tests/test_source_of_truth.py` bảo vệ tự động).
+3. **Lớp Thực thi & Bằng chứng (`src/`, `configs/`, `scripts/`, `tests/`, `notebooks/`, `reports/`, `evidence/`):** Gom/chuyển các bản nháp lỗi, bản trùng, file preview/render cũ sang `D:\DeepFace-PAD-Quarantine\...` có đối chiếu SHA-256 trước/sau, bảo toàn **100%** chứng cứ thực nghiệm đã khóa.
+
+---
+
+## 9. Bản Đồ Bằng Chứng Gốc, Mã Băm SHA-256 & Quy Trình Cập Nhật Ep 200 Test
+
+### 9.1. Khóa chứng cứ Repo & Epoch 200
+- Round 5 Seed 42: `reports/ROUND_5_TEST_RESULTS_2026-10-16.json` (`source_commit`: `525c80889106c06525f5b758e8725c8ac9cee856`)
+- Round 6 3-Seed: `reports/ROUND_6_RESULTS_2026-10-22.json` (`freeze_sha256`: `1a669e3878c561abfcd245a12eb2d4d8edb434af1a8854aecc1bcdd89a0e43a1`)
+- Round 6 A100 Cost: `reports/ROUND_6_COST_RESULTS_2026-10-22.json` (`results_sha256`: `500a7a1a5a789e4de17326fd7b5b4aa3a3da29f031d3c64aa156ae56347a78f4`)
+- Cluster Bootstrap 20.000x: `reports/defense_20261115/KHOANG_BOOTSTRAP.json` (`rng_seed`: `20261113`, `replicates`: `20000`)
+- Branch C Ep 100 Audit: `outputs/oulu_prnet_p1_20261122/audit/audit.json` (`test_metrics.json` sha256: `aabf8668c95c6e85fbe47c3a77f4a5589c93236c819f18850309062d263be490`)
+- **Branch C Ep 200 Locked Test (`attempt-1795853596942624587`):**
+  - Notebook chạy Colab GPU: [Face_PAD_OULU_NPU_CDCN_PRNet_Locked_Test_Epoch200.ipynb](file:///c:/Users/LAPTOP%20T&T/VIOLETTA/Documents/DeepFace-PAD/notebooks/Face_PAD_OULU_NPU_CDCN_PRNet_Locked_Test_Epoch200.ipynb)
+  - Cache Test read-only (600/600 ZIPs): `G:/My Drive/face-pad/cdcn-prnet-train-pilot-p1/test-cache/0b7b46e9586477eb911e`
+  - `checkpoint.pt` SHA-256: `cd909ab81d348daf2b4b972f2f11dc5c0cd4ba7053ff68fb8a2c72d754483903`
+  - `pilot_result.json` SHA-256: `574098fe9e3f31d90fde1931ee656944d333cb0022185b50dd2ed31973be3ff8`
+  - `assets_manifest_sha256`: `5fb7ca14a195e4fd6347475574519e4f1c59f79fda5890b9ee833a1586a4357d`
+  - `protocol_sha256`: `efb3ada89450c8c1d447fa947c68d164e4e73001e24d06afbb16034f0da73d6d`
+  - `threshold_from_dev`: `0.0025530895218253136`
+  - Thư mục đầu ra cô lập: `G:/My Drive/face-pad-lab/cdcn-prnet-train-pilot-p1/locked-test-p1/epoch-0200-attempt-1795853596942624587/<run_id>/test/test_metrics.json`
+
+### 9.2. Quy trình cập nhật ngay khi Colab Ep 200 Test hoàn tất
+1. Đọc trực tiếp `test_metrics.json` và `test_scores.csv` mới từ `G:\My Drive\face-pad-lab\...\locked-test-p1\epoch-0200-attempt-1795853596942624587\`.
+2. Cập nhật `branches.branch_c_oulu_prnet.locked_test_ep200` trong `SOURCE_OF_TRUTH.json` từ `"PENDING_COLAB_RUN"` sang `"VERIFIED"` và điền đầy đủ cả 2 chuẩn `test` (`APCER_pooled`, `ACER_pooled`) và `test_oulu_max_audit` (`APCER_max`, `ACER_max`) cùng `auc`, `test_scores.csv` SHA-256.
+3. Đồng bộ Bảng Mục 5.4 trong `SOURCE_OF_TRUTH.md`, chạy lại `pytest tests/test_source_of_truth.py`, rồi chuyển sang xuất bộ hồ sơ sau khi người dùng duyệt nội dung.

@@ -1,0 +1,477 @@
+{
+  "schema_version": "1.0.0",
+  "updated_at": "2026-11-29",
+  "defense": {
+    "date": "2026-11-29",
+    "slot": "Tiết 6",
+    "room": "F310",
+    "drive_folder": "https://drive.google.com/drive/u/0/folders/1WpSuTzrI8aROE5OMfIrGIrD_HIi54I8L",
+    "group": "Nhóm 01"
+  },
+  "locked_decisions": {
+    "e1_lite": "DROP_FROM_MAIN_TABLES_AND_RETIRE",
+    "webcam_cpu_demo": "DROP_FROM_DEFENSE_DEMO_KEEP_AS_LIMITATION",
+    "ms01_ms02_redesign": "STOP",
+    "cross_branch_pooling": "PROHIBITED",
+    "dg61_review2_policy": "BRIEF_FACTUAL_3_TO_4_SENTENCES_GIT_PROVENANCE_SEP_OCT_2026_AND_SHA256",
+    "paper_selection_status": "PENDING_USER_CONFIRMATION",
+    "repo_organization_principle": "LEAN_3_LAYER_ADAPT_EXISTING_NO_DUPLICATE_TEMPLATES"
+  },
+  "audit_corrections": {
+    "branch_c_detector": "mtcnn (TensorFlow) — corrects legacy typo in 02_DATA_LOCK_DRAFT.md",
+    "ep250_ep300_sync_note": "Strictly observational: ep150 & ep200 verified on local G:/My Drive; ep250/ep300 & ep303 stop observed in Colab logs and did not beat ep200; individual ep250/ep300 ACER unverified on local Drive."
+  },
+  "cost_a100": {
+    "source_commit": "d316f72ff2093fb336cc20c7a0e522cbda9363c6",
+    "gpu": "NVIDIA A100-SXM4-40GB",
+    "dtype": "torch.float32",
+    "batch_size": 1,
+    "measured_rows": 3600,
+    "calls_per_model": 1200,
+    "model_blocks": 18,
+    "models": {
+      "E1": {
+        "run_id": "ROUND6_CASIA_E1_CDCN_OFFICIAL_seed43_20261022T014520Z",
+        "model_name": "cdcn_official",
+        "params": 2245016,
+        "parameter_bytes": 8980064,
+        "checkpoint_file_bytes": 9020220,
+        "cuda_p50_ms": 5.916672229766846,
+        "cuda_p95_ms": 5.941247940063477,
+        "host_p50_ms": 5.943800000011379,
+        "host_p95_ms": 5.970649950023699
+      },
+      "E3": {
+        "run_id": "ROUND6_CASIA_E3_CDCN_OFFICIAL_JOINT_BCE_seed43_20261022T020926Z",
+        "model_name": "cdcn_official_head",
+        "params": 2246281,
+        "parameter_bytes": 8985124,
+        "checkpoint_file_bytes": 9029106,
+        "cuda_p50_ms": 5.963776111602783,
+        "cuda_p95_ms": 5.990451049804688,
+        "host_p50_ms": 5.991320000021005,
+        "host_p95_ms": 6.02059385001894
+      },
+      "E4": {
+        "run_id": "CASIA_E4_CDCN_OFFICIAL_STAGED_FOCAL_seed42_20261015T210039Z",
+        "model_name": "cdcn_official_head",
+        "params": 2246281,
+        "parameter_bytes": 8985124,
+        "checkpoint_file_bytes": 9029042,
+        "cuda_p50_ms": 5.961728096008301,
+        "cuda_p95_ms": 5.991424083709717,
+        "host_p50_ms": 5.989373500085549,
+        "host_p95_ms": 6.021904599970185
+      }
+    },
+    "delta_vs_E1": {
+      "E3": {
+        "params_added": 1265,
+        "params_added_percent": 0.056347037170345615,
+        "checkpoint_bytes_added": 8886,
+        "cuda_p50_delta_ms": 0.0471038818359375,
+        "cuda_p50_delta_percent": 0.7961211979760741,
+        "cuda_p95_delta_ms": 0.049203109741211115,
+        "cuda_p95_delta_percent": 0.8281611916819864,
+        "host_p50_delta_ms": 0.04752000000962653,
+        "host_p50_delta_percent": 0.7994885428435516,
+        "host_p95_delta_ms": 0.049943899995241736,
+        "host_p95_delta_percent": 0.8364901713094675
+      },
+      "E4": {
+        "params_added": 1265,
+        "params_added_percent": 0.056347037170345615,
+        "checkpoint_bytes_added": 8822,
+        "cuda_p50_delta_ms": 0.04505586624145508,
+        "cuda_p50_delta_percent": 0.7615068824461613,
+        "cuda_p95_delta_ms": 0.050176143646240234,
+        "cuda_p95_delta_percent": 0.8445387930688497,
+        "host_p50_delta_ms": 0.045573500074169715,
+        "host_p50_delta_percent": 0.7667401338214974,
+        "host_p95_delta_ms": 0.0512546499464861,
+        "host_p95_delta_percent": 0.8584433918502166
+      }
+    }
+  },
+  "bootstrap_20k": {
+    "replicates": 20000,
+    "rng_seed": 20261113,
+    "subject_clusters": 30,
+    "round5_e1_e2_strict_video_rank_inversions": 863,
+    "round5_e1_e2_video_pairs": 64620,
+    "acer_percentile_intervals": {
+      "E0_42": [0.022222222222222223, 0.09444444444444444],
+      "E1_42": [0.005555555555555556, 0.05],
+      "E2_42": [0.005555555555555556, 0.05],
+      "E3_42": [0.022222222222222223, 0.07777777777777778],
+      "E3b_42": [0.022222222222222223, 0.08333333333333333],
+      "E4_42": [0.022222222222222223, 0.07222222222222222],
+      "E1_43": [0.03888888888888889, 0.09444444444444444],
+      "E3_43": [0.011111111111111112, 0.06111111111111111],
+      "E1_44": [0.005555555555555556, 0.04814814814814815],
+      "E3_44": [0.022222222222222223, 0.07222222222222222],
+      "E1_45": [0.016666666666666666, 0.06666666666666667],
+      "E3_45": [0.011111111111111112, 0.06666666666666667]
+    },
+    "paired_acer_delta_e3_minus_e1_percentile_intervals": {
+      "43": [-0.0611111111111111, -0.01111111111111111],
+      "44": [0.001851851851851851, 0.04259259259259259],
+      "45": [-0.027777777777777776, 0.011111111111111113]
+    }
+  },
+  "branches": {
+    "branch_a_casia_3ddfa": {
+      "protocol": {
+        "dataset": "CASIA-FASD (Kaggle 600v)",
+        "split": "16 Train (192v) / 4 Val (48v: s04,s09,s14,s19) / 30 Test (360v: 90 live, 270 attack)",
+        "depth_pipeline": "3DDFA V2 ONNX",
+        "sampling": "20 evenly spaced frames/video",
+        "live_rule": "score >= threshold",
+        "apcer_definition": "pooled"
+      },
+      "round5_seed42": {
+        "source_commit": "525c80889106c06525f5b758e8725c8ac9cee856",
+        "selected_by_validation": "E3",
+        "runs": {
+          "E0": {
+            "run_id": "CASIA_E0_BCE_5E_seed42_20260920T082941Z",
+            "threshold": 0.9900876432657242,
+            "apcer": 0.0,
+            "bpcer": 0.1111111111111111,
+            "acer": 0.05555555555555555,
+            "eer": 0.024074074074074074,
+            "auc": 0.9979835390946502,
+            "false_accepts": 0,
+            "false_rejects": 10,
+            "test_scores_sha256": "41612ea1f8996d7d0182321aec3a4ab937f6a350d028bddfe8b922278bfd734e"
+          },
+          "E1": {
+            "run_id": "CASIA_E1_CDCN_OFFICIAL_seed42_20260921T114029Z",
+            "threshold": 0.1916038803756237,
+            "apcer": 0.0,
+            "bpcer": 0.05555555555555555,
+            "acer": 0.027777777777777776,
+            "eer": 0.022222222222222223,
+            "auc": 0.9944444444444445,
+            "false_accepts": 0,
+            "false_rejects": 5,
+            "test_scores_sha256": "48df61d9a1d1249c7ef8b25e0853f75c56f8d0d99af5f8da92ac77abe5198368"
+          },
+          "E2": {
+            "run_id": "CASIA_E2_CDCN_OFFICIAL_HEAD_FROZEN_seed42_20261001T155213Z",
+            "threshold": 0.4117791514843702,
+            "apcer": 0.0,
+            "bpcer": 0.05555555555555555,
+            "acer": 0.027777777777777776,
+            "eer": 0.022222222222222223,
+            "auc": 0.994320987654321,
+            "false_accepts": 0,
+            "false_rejects": 5,
+            "test_scores_sha256": "cc04c03dcc6b577bce548a98b6d93730ab5af63b30b4c6f9c6380adca761c0ba"
+          },
+          "E3": {
+            "run_id": "CASIA_E3_CDCN_OFFICIAL_JOINT_BCE_seed42_20261015T203645Z",
+            "threshold": 0.8496189594268799,
+            "apcer": 0.0,
+            "bpcer": 0.1,
+            "acer": 0.05,
+            "eer": 0.022222222222222223,
+            "auc": 0.9941975308641975,
+            "false_accepts": 0,
+            "false_rejects": 9,
+            "test_scores_sha256": "d831b363125a22fe9641f0b5b4dd3e45b751eaa574b2b791c7c329b79c8eedfa"
+          },
+          "E3b": {
+            "run_id": "CASIA_E3B_CDCN_OFFICIAL_STAGED_BCE_seed42_20261015T204943Z",
+            "threshold": 0.7518128156661987,
+            "apcer": 0.0,
+            "bpcer": 0.1,
+            "acer": 0.05,
+            "eer": 0.03333333333333333,
+            "auc": 0.9925514403292182,
+            "false_accepts": 0,
+            "false_rejects": 9,
+            "test_scores_sha256": "f9816a029fe3cbdeeef1beb34e9dcf911b34b50f0d15648fd8d3939fc07301d2"
+          },
+          "E4": {
+            "run_id": "CASIA_E4_CDCN_OFFICIAL_STAGED_FOCAL_seed42_20261015T210039Z",
+            "threshold": 0.418625445663929,
+            "apcer": 0.0,
+            "bpcer": 0.08888888888888889,
+            "acer": 0.044444444444444446,
+            "eer": 0.022222222222222223,
+            "auc": 0.9966255144032922,
+            "false_accepts": 0,
+            "false_rejects": 8,
+            "test_scores_sha256": "bb16ff2f745ef1bfcd3b7e503e496c50f7fc7355c1c62fd05e7df0894fd3b6f8"
+          }
+        }
+      },
+      "round6_3seed": {
+        "source_commit": "a006149996686cfc9e6dbd29f8fd5c90bf1997ba",
+        "confound_note": "E1 30 ep wd=5e-5 vs E3 30+16 ep wd=1e-4",
+        "runs": {
+          "E1_43": {
+            "run_id": "ROUND6_CASIA_E1_CDCN_OFFICIAL_seed43_20261022T014520Z",
+            "threshold": 0.265095642209053,
+            "apcer": 0.0,
+            "bpcer": 0.13333333333333333,
+            "acer": 0.06666666666666667,
+            "eer": 0.022222222222222223,
+            "auc": 0.9938271604938271,
+            "false_accepts": 0,
+            "false_rejects": 12
+          },
+          "E3_43": {
+            "run_id": "ROUND6_CASIA_E3_CDCN_OFFICIAL_JOINT_BCE_seed43_20261022T020926Z",
+            "threshold": 0.3983212910592556,
+            "apcer": 0.0,
+            "bpcer": 0.06666666666666667,
+            "acer": 0.03333333333333333,
+            "eer": 0.011111111111111112,
+            "auc": 0.997119341563786,
+            "false_accepts": 0,
+            "false_rejects": 6
+          },
+          "E1_44": {
+            "run_id": "ROUND6_CASIA_E1_CDCN_OFFICIAL_seed44_20261022T023108Z",
+            "threshold": 0.1520372174680233,
+            "apcer": 0.003703703703703704,
+            "bpcer": 0.044444444444444446,
+            "acer": 0.024074074074074074,
+            "eer": 0.022222222222222223,
+            "auc": 0.9950205761316873,
+            "false_accepts": 1,
+            "false_rejects": 4
+          },
+          "E3_44": {
+            "run_id": "ROUND6_CASIA_E3_CDCN_OFFICIAL_JOINT_BCE_seed44_20261022T025516Z",
+            "threshold": 0.4321130795404315,
+            "apcer": 0.0,
+            "bpcer": 0.08888888888888889,
+            "acer": 0.044444444444444446,
+            "eer": 0.011111111111111112,
+            "auc": 0.9973251028806585,
+            "false_accepts": 0,
+            "false_rejects": 8
+          },
+          "E1_45": {
+            "run_id": "ROUND6_CASIA_E1_CDCN_OFFICIAL_seed45_20261022T031641Z",
+            "threshold": 0.23987324237823487,
+            "apcer": 0.0,
+            "bpcer": 0.07777777777777778,
+            "acer": 0.03888888888888889,
+            "eer": 0.03333333333333333,
+            "auc": 0.993127572016461,
+            "false_accepts": 0,
+            "false_rejects": 7
+          },
+          "E3_45": {
+            "run_id": "ROUND6_CASIA_E3_CDCN_OFFICIAL_JOINT_BCE_seed45_20261022T034049Z",
+            "threshold": 0.38984894957393407,
+            "apcer": 0.0,
+            "bpcer": 0.06666666666666667,
+            "acer": 0.03333333333333333,
+            "eer": 0.022222222222222223,
+            "auc": 0.9943621399176955,
+            "false_accepts": 0,
+            "false_rejects": 6
+          }
+        },
+        "summary": {
+          "E1": {
+            "apcer": {"mean": 0.0012345679012345679, "sample_sd_ddof1": 0.0021383343303319475},
+            "bpcer": {"mean": 0.08518518518518518, "sample_sd_ddof1": 0.044905020936970894},
+            "acer": {"mean": 0.043209876543209874, "sample_sd_ddof1": 0.021622567763132088},
+            "eer": {"mean": 0.025925925925925925, "sample_sd_ddof1": 0.006415002990995841},
+            "auc": {"mean": 0.9939917695473252, "sample_sd_ddof1": 0.0009571772304208254}
+          },
+          "E3": {
+            "apcer": {"mean": 0.0, "sample_sd_ddof1": 0.0},
+            "bpcer": {"mean": 0.07407407407407407, "sample_sd_ddof1": 0.012830005981991684},
+            "acer": {"mean": 0.037037037037037035, "sample_sd_ddof1": 0.006415002990995842},
+            "eer": {"mean": 0.014814814814814815, "sample_sd_ddof1": 0.006415002990995842},
+            "auc": {"mean": 0.9962688614540466, "sample_sd_ddof1": 0.001654471121769518}
+          }
+        },
+        "paired_delta": {
+          "by_seed": {
+            "43": -0.03333333333333333,
+            "44": 0.020370370370370372,
+            "45": -0.005555555555555557
+          },
+          "delta_mean": -0.006172839506172839,
+          "delta_sample_sd_ddof1": 0.02685717273803345
+        },
+        "paired_video_errors": {
+          "43": {"corrected": 6, "new_errors": 0, "both_wrong": 6, "both_correct": 348},
+          "44": {"corrected": 1, "new_errors": 4, "both_wrong": 4, "both_correct": 351},
+          "45": {"corrected": 2, "new_errors": 1, "both_wrong": 5, "both_correct": 352}
+        }
+      },
+      "retired_runs": {
+        "E1_Lite": {
+          "run_id": "CASIA_E1_CDCN_seed42_20260921T024300Z",
+          "threshold": 0.0412299589253962,
+          "apcer": 0.1926,
+          "bpcer": 0.0889,
+          "acer": 0.1407,
+          "auc": 0.9564,
+          "status": "RETIRED_EXCLUDED"
+        }
+      }
+    },
+    "branch_b_oulu_3ddfa": {
+      "protocol": {
+        "dataset": "OULU-NPU Protocol 1 (intra-dataset cross-session, NOT cross-dataset)",
+        "split": "Train 1200v (20 subj, S1-2) / Dev 900v (15 subj, S1-2) / Test 600v (20 subj, S3: 120 live, 240 print, 240 replay)",
+        "detector": "YuNet + eyes fallback",
+        "depth_pipeline": "3DDFA V2 ONNX",
+        "sampling": "8 fixed frames/video",
+        "live_rule": "score >= threshold",
+        "apcer_definition": "max(print, replay)"
+      },
+      "runs": {
+        "E0_MOBILENET": {
+          "run_id": "OULU_FAST_MOBILENET_seed43_20261114T104805Z",
+          "seed": 43,
+          "threshold_from_dev": 0.4552957694977522,
+          "dev": {"apcer_max": 0.0139, "bpcer": 0.0111, "acer_max": 0.0125, "auc": 0.999375},
+          "test": {"apcer_max": 0.0083, "apcer_print": 0.0042, "apcer_replay": 0.0083, "apcer_pooled": 0.00625, "bpcer": 0.3167, "live_rejected": 38, "live_total": 120, "acer_max": 0.1625, "acer_pooled": 0.1615, "eer": 0.0677, "auc": 0.978958}
+        },
+        "E1_INIT": {
+          "run_id": "OULU_P1_E1_CDCN_seed43_20261114T142652Z",
+          "seed": 43,
+          "best_ckpt_sha256": "abe81fec2d5a03b76f4daad1bb996add1f48d623cf363587967124314bb00905",
+          "threshold_from_dev": 0.10381030477583408,
+          "dev": {"apcer_max": 0.0306, "bpcer": 0.0278, "acer_max": 0.0292, "auc": 0.994444},
+          "test": null
+        },
+        "E1_CONTINUE": {
+          "run_id": "OULU_P1_E1_CONTINUE_seed43_20261114T144955Z",
+          "seed": 43,
+          "parent_ckpt_sha256": "abe81fec2d5a03b76f4daad1bb996add1f48d623cf363587967124314bb00905",
+          "threshold_from_dev": 0.09988016448915005,
+          "dev": {"apcer_max": 0.0139, "apcer_pooled": 0.0111, "bpcer": 0.0111, "acer_max": 0.0125, "auc": 0.997670},
+          "test": {"apcer_max": 0.0250, "apcer_print": 0.0250, "apcer_replay": 0.0167, "apcer_pooled": 0.0208, "bpcer": 0.2417, "live_rejected": 29, "live_total": 120, "acer_max": 0.1333, "acer_pooled": 0.13125, "eer": 0.1000, "auc": 0.965122}
+        },
+        "E3_JOINT_BCE": {
+          "run_id": "OULU_P1_E3_JOINT_BCE_seed43_20261114T145718Z",
+          "seed": 43,
+          "parent_ckpt_sha256": "abe81fec2d5a03b76f4daad1bb996add1f48d623cf363587967124314bb00905",
+          "threshold_from_dev": 0.16262908512726426,
+          "dev": {"apcer_max": 0.0111, "apcer_pooled": 0.0111, "bpcer": 0.0111, "acer_max": 0.0111, "auc": 0.999769},
+          "test": {"apcer_max": 0.0333, "apcer_print": 0.0208, "apcer_replay": 0.0333, "apcer_pooled": 0.0271, "bpcer": 0.1083, "live_rejected": 13, "live_total": 120, "acer_max": 0.0708, "acer_pooled": 0.06771, "eer": 0.0667, "auc": 0.985208}
+        }
+      },
+      "paired_controlled_delta": {
+        "e3_minus_e1_acer_max_pp": -6.25,
+        "matched_budget_updates": 3000,
+        "matched_lr": 0.0001,
+        "matched_wd": 0.00005,
+        "single_seed": 43
+      }
+    },
+    "branch_c_oulu_prnet": {
+      "protocol": {
+        "dataset": "OULU-NPU Protocol 1",
+        "detector": "mtcnn (TensorFlow) largest bbox (.dat)",
+        "depth_pipeline": "PRNet + PRNet-Depth-Generation JPEG",
+        "scorer": "sum(predicted_depth)/sum(cropped_PRNet_map)",
+        "live_rule": "video score > threshold (strict >)",
+        "apcer_definition": "pooled (with oulu_max audit also recorded)",
+        "batch_size": 56,
+        "seed": 43,
+        "precision": "FP32"
+      },
+      "ep100_verified": {
+        "training_run": "train-1794973542248985819",
+        "epoch": 100,
+        "threshold_from_dev": 0.0007160214008763433,
+        "dev": {
+          "apcer_pooled": 0.009722222222222222,
+          "bpcer": 0.011111111111111112,
+          "acer_pooled": 0.010416666666666668,
+          "live_rejected": 2,
+          "live_total": 180,
+          "attack_accepted": 7,
+          "attack_total": 720
+        },
+        "test": {
+          "apcer_pooled": 0.03333333333333333,
+          "bpcer": 0.1,
+          "acer_pooled": 0.06666666666666667,
+          "live_rejected": 12,
+          "live_total": 120,
+          "attack_accepted": 16,
+          "attack_total": 480
+        },
+        "dev_auc": 0.9994753086419753,
+        "test_auc": 0.9852604166666666,
+        "test_oulu_max_audit": {
+          "apcer_max": 0.04583333333333333,
+          "acer_max": 0.07291666666666666
+        },
+        "source_sha256": {
+          "cache_config.json": "e6ed708ac83f1e3cef530c44edaa1e4755303c0972f5fd260b65acd65db69e03",
+          "dev_scores.csv": "6c9f63ed4b957144202b9c0a624f9ea20402feec2bb7b510b572aa9258aacbbb",
+          "pilot_result.json": "0611fa499d38ff84d5e02b38865cd5e57c148f83e3cf086254e4f6815babcc18",
+          "test_lock.json": "45ae78835f42a1c4ab1a0e761f4299db97888d50baade8c80b82f97e5b7062c4",
+          "test_metrics.json": "aabf8668c95c6e85fbe47c3a77f4a5589c93236c819f18850309062d263be490",
+          "test_scores.csv": "3fb5827bc5e2f7c64402930b01afb36f6a2260fe51714e82f0f6ee512c25e1e4"
+        }
+      },
+      "l4_continuation": {
+        "ep150_dev_verified": {
+          "apcer_pooled": 0.005555555555555556,
+          "bpcer": 0.011111111111111112,
+          "acer_pooled": 0.008333333333333333,
+          "auc": 0.999846,
+          "threshold_from_dev": 0.0020790719
+        },
+        "ep200_dev_verified": {
+          "run_name": "attempt-1795853596942624587",
+          "epoch": 200,
+          "apcer_pooled": 0.005555555555555556,
+          "attack_accepted": 4,
+          "attack_total": 720,
+          "bpcer": 0.005555555555555556,
+          "live_rejected": 1,
+          "live_total": 180,
+          "acer_pooled": 0.005555555555555556,
+          "auc": 0.999823,
+          "threshold_from_dev": 0.0025530895218253136
+        },
+        "ep250_ep300_log_only": "Observed in Colab logs; did not beat ep 200; stopped manually at ep 303 (recovery ep 300 in log); individual Dev ACER of ep 250/300 not verified on local Drive."
+      },
+      "locked_test_ep200": {
+        "status": "PENDING_COLAB_RUN",
+        "notebook": "notebooks/Face_PAD_OULU_NPU_CDCN_PRNet_Locked_Test_Epoch200.ipynb",
+        "test_cache_readonly": "G:/My Drive/face-pad/cdcn-prnet-train-pilot-p1/test-cache/0b7b46e9586477eb911e",
+        "output_dir_template": "G:/My Drive/face-pad-lab/cdcn-prnet-train-pilot-p1/locked-test-p1/epoch-0200-attempt-1795853596942624587/<run_id>/test/test_metrics.json",
+        "metrics": null
+      }
+    }
+  },
+  "ep200_lock": {
+    "run_name": "attempt-1795853596942624587",
+    "protocol": 1,
+    "protocol_sha256": "efb3ada89450c8c1d447fa947c68d164e4e73001e24d06afbb16034f0da73d6d",
+    "checkpoint_sha256": "cd909ab81d348daf2b4b972f2f11dc5c0cd4ba7053ff68fb8a2c72d754483903",
+    "assets_manifest_sha256": "5fb7ca14a195e4fd6347475574519e4f1c59f79fda5890b9ee833a1586a4357d",
+    "dev_report_sha256": "574098fe9e3f31d90fde1931ee656944d333cb0022185b50dd2ed31973be3ff8",
+    "threshold_from_dev": 0.0025530895218253136,
+    "epoch": 200,
+    "seed": 43,
+    "batch": 56,
+    "architecture_source_commit": "fd8370e8f32bdd090a3552f5a1fe4c301fa99f2b"
+  },
+  "provenance": {
+    "round5_json": "reports/ROUND_5_TEST_RESULTS_2026-10-16.json",
+    "round6_json": "reports/ROUND_6_RESULTS_2026-10-22.json",
+    "round6_cost_json": "reports/ROUND_6_COST_RESULTS_2026-10-22.json",
+    "bootstrap_json": "reports/defense_20261115/KHOANG_BOOTSTRAP.json",
+    "oulu_prnet_ep100_audit_json": "outputs/oulu_prnet_p1_20261122/audit/audit.json",
+    "experiment_registry_csv": "docs/research/EXPERIMENT_REGISTRY.csv"
+  }
+}

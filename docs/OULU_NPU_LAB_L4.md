@@ -32,3 +32,10 @@ vẫn giữ nguyên để phục hồi đúng các lượt đã chạy; tên đ�
 không yêu cầu duy trì một repo local Lab thứ hai. Không đổi scoring,
 hyperparameter hoặc trạng thái phục hồi trong bước hợp nhất này.
 
+## Chấm Locked Test cho Checkpoint Epoch 200
+
+- **Notebook:** `notebooks/Face_PAD_OULU_NPU_CDCN_PRNet_Locked_Test_Epoch200.ipynb` (build từ `scripts/build_cdcn_prnet_locked_test_ep200_colab.py`, chạy qua `scripts/cdcn_prnet_locked_test_ep200.py`).
+- **Đầu vào chỉ đọc:** checkpoint `epoch-0200/attempt-1795853596942624587/checkpoint.pt` (SHA-256 `cd909ab81d348daf2b4b972f2f11dc5c0cd4ba7053ff68fb8a2c72d754483903`, ngưỡng Dev `0.0025530895218253136`) và bộ 600 ZIP Test cache `test-cache/0b7b46e9586477eb911e` (`--restore-only`).
+- **Đầu ra cô lập:** `/content/drive/MyDrive/face-pad-lab/cdcn-prnet-train-pilot-p1/locked-test-p1/epoch-0200-attempt-1795853596942624587/` (`test_scores.csv` và `test_metrics.json` gồm cả `test` pooled và `test_oulu_max_audit` + `AUC`).
+- **Cách chạy Colab:** chọn runtime **GPU** (T4/L4/A100) và chạy tuần tự **Cell 1 → 2 → 3 → 4** trong một lượt (~5–8 phút).
+
