@@ -60,6 +60,10 @@ Khác với các mở rộng thay đổi toàn bộ mạng xương sống đòi 
 
 ### 1. Quy trình Đánh giá Đa nhánh
 
+<p align="center">
+  <img src="assets/figures/pipeline_cdcn_depthhead.png" alt="Quy trình đánh giá CDCN và nhánh phân loại DepthHead" width="90%">
+</p>
+
 Trong pha huấn luyện, ảnh khuôn mặt thật (`Live`) dùng nhãn giả độ sâu chuẩn hóa $32 \times 32$ sinh từ `3DDFA V2 ONNX` (hoặc `PRNet` ở Nhánh C), còn mẫu tấn công (`Spoof`) dùng bản đồ hằng `0` làm mục tiêu học chữ (không dùng cảm biến vật lý). Khi kiểm thử trên Nhánh A/B, mô hình chỉ nhận khung hình RGB $256 \times 256$:
 
 ```mermaid
@@ -114,6 +118,10 @@ Thiết lập cân bằng hoàn toàn ngân sách huấn luyện: **3.000 bướ
 | CDCN + DepthHead (`E3 Joint`) | 43 / 44 / 45 | 3,33 / 2,08 / 5,42 | 10,83 / 26,67 / 14,17 | **7,08** / 14,38 / **9,79** | **0,9852** / **0,9614** / **0,9796** |
 | **CDCN + DepthHead (`E3 Joint`, TB ± SD)** | **43–45** | **3,61 ± 1,68** | **17,22 ± 8,35** | **10,42 ± 3,69** | **0,9754 ± 0,0124** |
 
+<p align="center">
+  <img src="assets/figures/oulu_3ddfa_3seed.png" alt="Đối chứng 3 seed trên OULU-NPU Protocol 1 (Nhánh B)" width="88%">
+</p>
+
 * **Kiểm định Bootstrap 20.000 lần theo 20 chủ thể Test (cố định checkpoint & ngưỡng khóa):**
   * **Seed 43 (`A100`):** $\Delta\text{ACER}_{\max} = -6{,}25$ điểm %, KTC 95% $[-9{,}79;\; -2{,}92]$ ($P(E_3 < E_1) = 99{,}99\%$).
   * **Seed 44 (`L4`):** $\Delta\text{ACER}_{\max} = +2{,}92$ điểm %, KTC 95% $[-1{,}67;\; +7{,}08]$ — **cắt qua 0**, suy giảm không có ý nghĩa thống kê ($P(E_3 < E_1) = 10{,}77\%$).
@@ -130,6 +138,10 @@ Nhánh C tái lập quy trình gốc của CDCN (CVPR 2020) sử dụng `MTCNN`,
 | Epoch 100 (Khóa Test) | 1,04 | 3,33 (16/480) | 10,00 (12/120) | 6,67 | 7,29 | 0,9853 |
 | Epoch 150 (Chỉ kiểm tra Dev) | 0,83 | — | — | — | — | Dev 0,9998 |
 | **Epoch 200 (Best Dev → Locked Test)** | **0,56** | **0,42** (2/480) | **5,00** (6/120) | **2,71** | **2,92** | **0,9991** |
+
+<p align="center">
+  <img src="assets/figures/oulu_prnet_progress.png" alt="Tiến triển mô hình PRNet + MTCNN từ Epoch 100 lên Epoch 200" width="82%">
+</p>
 
 > **Kiểm toán công thức điểm PRNet Epoch 200 (khảo sát bổ sung):** Thay tỷ số `Sum/Sum` bằng `Mean-depth` thuần RGB đạt tương quan hạng gần như đồng nhất (**Spearman = 0,9989**, mẫu số hiệu dụng `Mean(P) = 96,97 ± 4,76`, chỉ `0,038%` cặp Live–Attack đảo thứ tự). Khi giữ nguyên tiêu chí chọn ngưỡng `near-EER (>)`, `Mean-depth` đạt `Test ACER_p = 5,10%`; chỉ khi đổi đồng thời sang `Dev min-ACER (≥)` hậu kỳ mới đạt `2,40%`, vì vậy **mốc khóa chính của nhánh vẫn giữ nguyên `2,71%`**.
 
@@ -162,6 +174,10 @@ Tách hoàn toàn không rò rỉ chủ thể: **Train 192 video (16 chủ thể
 | `CASIA → OULU P1` (600v) | CDCN + Focal (`E4`, s42) | 100,00 / 0,00 | 50,00 | 72,50 / 20,00 | 46,25 (35,63 gộp) | 0,6645 |
 | `OULU P1 → CASIA` (360v) | CDCN Mean (`E1`) | 0,12 / 86,67 | 43,40 ± 3,32 | 20,12 / 50,00 | 35,06 ± 3,17 | 0,6981 ± 0,0338 |
 | `OULU P1 → CASIA` (360v) | CDCN + Head (`E3`) | 0,74 / 81,48 | 41,11 ± 1,82 | 26,05 / 48,15 | 37,10 ± 4,74 | 0,6987 ± 0,0494 |
+
+<p align="center">
+  <img src="assets/figures/crossdataset_c2o_calibration.png" alt="So sánh ACER_max chéo bộ dữ liệu trước và sau hiệu chỉnh ngưỡng Dev đích" width="88%">
+</p>
 
 * **Phát hiện lệch ngưỡng đảo dấu:** Ở chiều `CASIA → OULU`, Zero-shot lọt mẫu tấn công (`APCER_max` 73,6–100%); ngược lại ở chiều `OULU → CASIA`, `APCER` chỉ 0,12–0,74% nhưng `BPCER` vọt lên **81,48–86,67%** (từ chối hầu hết người thật).
 * **Giới hạn bất biến theo ngưỡng:** Hiệu chỉnh ngưỡng trên tập kiểm định đích (không sửa trọng số, không phải zero-shot thuần) hạ được `ACER`, nhưng `ROC AUC` giữ nguyên ở mức **0,673–0,699** ($\Delta\text{AUC}_{O \to C} = +0{,}0006 \pm 0{,}0606$). Khác biệt cắt ảnh nguồn–đích (`112×112` vs `YuNet + mắt`) được ghi nhận là bối cảnh thiết lập song hành, chưa kết luận nhân quả cô lập.
@@ -201,6 +217,7 @@ Tách hoàn toàn không rò rỉ chủ thể: **Train 192 video (16 chủ thể
 | `notebooks/` | Notebook Google Colab (`A100` / `L4` / `T4`) huấn luyện & khóa Test cho các nhánh A, B, C |
 | `tests/` | Bộ kiểm thử `pytest` cho mô hình, số liệu `SOURCE_OF_TRUTH`, hình 300 DPI, LaTeX và tài liệu |
 | `docs/` | [SETUP.md](docs/SETUP.md), [DATA_ASSETS.md](docs/DATA_ASSETS.md), [SOURCE_OF_TRUTH.md](docs/research/SOURCE_OF_TRUTH.md) |
+| `assets/figures/` | Biểu đồ 300 DPI phục vụ tài liệu và `README.md` |
 | `reports/` | Mã nguồn LaTeX bài báo (`reports/paper_latex/`), báo cáo cuối kỳ và giải trình phản biện |
 
 ---
